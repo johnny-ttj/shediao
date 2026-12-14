@@ -1,0 +1,1647 @@
+{
+ "guo": {
+  "upx": 0.2667,
+  "sheets": [
+   {
+    "src": "gen/guo-run8.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "run_6",
+     "run_7"
+    ]
+   },
+   {
+    "src": "gen/guo-move.jpg",
+    "names": [
+     "jump_0",
+     "jump_1",
+     "jump_2",
+     "dodge_0",
+     "dodge_1",
+     "dodge_2"
+    ]
+   },
+   {
+    "src": "gen/guo-hit.jpg",
+    "names": [
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2",
+     "idle_0",
+     "air_0"
+    ]
+   },
+   {
+    "src": "gen/guo-atk1.jpg",
+    "names": [
+     "punch_a",
+     "punch_s",
+     "punch_f",
+     "punch2_a",
+     "punch2_s",
+     "punch2_f"
+    ]
+   },
+   {
+    "src": "gen/guo-atk2.jpg",
+    "names": [
+     "palm_a",
+     "palm_s",
+     "palm_f",
+     "heavy_a",
+     "heavy_s",
+     "heavy_f"
+    ]
+   },
+   {
+    "src": "gen/guo-atk3.jpg",
+    "names": [
+     "charge_0",
+     "slam_0",
+     "dragon_0"
+    ],
+    "upx": 0.173
+   }
+  ]
+ },
+ "huang": {
+  "upx": 0.2486,
+  "sheets": [
+   {
+    "src": "gen/huang-run8.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "run_6",
+     "run_7"
+    ]
+   },
+   {
+    "src": "gen/huang-move.jpg",
+    "names": [
+     "jump_0",
+     "jump_1",
+     "jump_2",
+     "dodge_0",
+     "dodge_1",
+     "dodge_2"
+    ]
+   },
+   {
+    "src": "gen/huang-hit.jpg",
+    "names": [
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2",
+     "idle_0",
+     "air_0"
+    ]
+   },
+   {
+    "src": "gen/huang-atk1.jpg",
+    "names": [
+     "palm_a",
+     "palm_s",
+     "palm_f",
+     "palm2_a",
+     "palm2_s",
+     "palm2_f"
+    ]
+   },
+   {
+    "src": "gen/huang-atk2.jpg",
+    "names": [
+     "rise_a",
+     "rise_s",
+     "rise_f",
+     "spin_a",
+     "spin_s",
+     "spin_f"
+    ]
+   },
+   {
+    "src": "gen/huang-atk3.jpg",
+    "names": [
+     "flick_a",
+     "flick_s",
+     "flick_f",
+     "staff_a",
+     "staff_s",
+     "staff_f"
+    ]
+   }
+  ]
+ },
+ "jinbing": {
+  "sheets": [
+   {
+    "src": "gen/jinbing-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "mazei": {
+  "sheets": [
+   {
+    "src": "gen/mazei-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "archer": {
+  "sheets": [
+   {
+    "src": "gen/archer-run.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3"
+    ],
+    "ref": [
+     "run_0",
+     84
+    ]
+   },
+   {
+    "src": "gen/archer-g.jpg",
+    "names": [
+     null,
+     null,
+     null,
+     null,
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "chen": {
+  "sheets": [
+   {
+    "src": "gen/chen-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/chen-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "mei": {
+  "sheets": [
+   {
+    "src": "gen/mei-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/mei-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "mzt": {
+  "sheets": [
+   {
+    "src": "gen/mzt-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/mzt-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "sangkun": {
+  "sheets": [
+   {
+    "src": "gen/sangkun-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/sangkun-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "liang": {
+  "sheets": [
+   {
+    "src": "gen/liang-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/liang-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "oyk": {
+  "sheets": [
+   {
+    "src": "gen/oyk-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/oyk-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "peng": {
+  "sheets": [
+   {
+    "src": "gen/peng-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/peng-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "wyk": {
+  "sheets": [
+   {
+    "src": "gen/wyk-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/wyk-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "lama": {
+  "sheets": [
+   {
+    "src": "gen/lama-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     null,
+     "run_2",
+     "run_3",
+     "run_4",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/lama-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "sha": {
+  "sheets": [
+   {
+    "src": "gen/sha-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     null,
+     "run_2",
+     "run_3",
+     "run_4",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/sha-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "hou": {
+  "sheets": [
+   {
+    "src": "gen/hou-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     null,
+     null
+    ],
+    "ref": [
+     "run_0",
+     86
+    ]
+   },
+   {
+    "src": "gen/hou-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     null,
+     null,
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "atk_a",
+     86
+    ]
+   },
+   {
+    "src": "gen/hou-c.jpg",
+    "names": [
+     "idle_0",
+     "jump_1",
+     "hurt_0",
+     "down_0"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "lamam": {
+  "sheets": [
+   {
+    "src": "gen/lamam-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "shield": {
+  "sheets": [
+   {
+    "src": "gen/shield-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "spear": {
+  "sheets": [
+   {
+    "src": "gen/spear-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     null,
+     null
+    ],
+    "ref": [
+     "atk_a",
+     86
+    ]
+   },
+   {
+    "src": "gen/spear-h.jpg",
+    "names": [
+     "hurt_0",
+     "down_1",
+     null
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "wushi": {
+  "sheets": [
+   {
+    "src": "gen/wushi-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     null,
+     null
+    ],
+    "ref": [
+     "atk_a",
+     86
+    ]
+   },
+   {
+    "src": "gen/wushi-h.jpg",
+    "names": [
+     "hurt_0",
+     "down_1",
+     null
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "ypt": {
+  "sheets": [
+   {
+    "src": "gen/ypt-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/ypt-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "zhou": {
+  "sheets": [
+   {
+    "src": "gen/zhou-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     null,
+     "run_2",
+     "run_3",
+     "run_4",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/zhou-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "hys": {
+  "sheets": [
+   {
+    "src": "gen/hys-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     null,
+     "run_2",
+     "run_3",
+     "run_4",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/hys-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "hong": {
+  "sheets": [
+   {
+    "src": "gen/hong-run8.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "run_6",
+     "run_7"
+    ],
+    "ref": [
+     "run_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/hong-a.jpg",
+    "names": [
+     null,
+     null,
+     null,
+     "jump_1",
+     null,
+     null,
+     "idle_0",
+     null
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/hong-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "huaying": {
+  "sheets": [
+   {
+    "src": "gen/huaying-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "shenu": {
+  "sheets": [
+   {
+    "src": "gen/shenu-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "yapu": {
+  "sheets": [
+   {
+    "src": "gen/yapu-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "daoke": {
+  "sheets": [
+   {
+    "src": "gen/daoke-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "tiezhang": {
+  "sheets": [
+   {
+    "src": "gen/tiezhang-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "elder1": {
+  "sheets": [
+   {
+    "src": "gen/elder1-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/elder1-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "elder2": {
+  "sheets": [
+   {
+    "src": "gen/elder2-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/elder2-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "elder3": {
+  "sheets": [
+   {
+    "src": "gen/elder3-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/elder3-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "elder4": {
+  "sheets": [
+   {
+    "src": "gen/elder4-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/elder4-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "qqr": {
+  "sheets": [
+   {
+    "src": "gen/qqr-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/qqr-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "qqz": {
+  "sheets": [
+   {
+    "src": "gen/qqz-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/qqz-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "xz": {
+  "sheets": [
+   {
+    "src": "gen/xz-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/xz-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "yinggu": {
+  "sheets": [
+   {
+    "src": "gen/yinggu-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/yinggu-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "chen2": {
+  "sheets": [
+   {
+    "src": "gen/chen2-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/chen2-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "qiu": {
+  "sheets": [
+   {
+    "src": "gen/qiu-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/qiu-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "wanyan": {
+  "sheets": [
+   {
+    "src": "gen/wanyan-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/wanyan-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "yipin": {
+  "sheets": [
+   {
+    "src": "gen/yipin-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "run_4",
+     "run_5",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/yipin-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "mei2": {
+  "sheets": [
+   {
+    "src": "gen/mei2-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     null,
+     "run_4",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/mei2-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "oyf": {
+  "sheets": [
+   {
+    "src": "gen/oyf-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     null,
+     "run_3",
+     "run_4",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/oyf-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "oyf2": {
+  "sheets": [
+   {
+    "src": "gen/oyf-a.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     null,
+     "run_3",
+     "run_4",
+     "idle_0",
+     "jump_1"
+    ],
+    "ref": [
+     "idle_0",
+     88
+    ]
+   },
+   {
+    "src": "gen/oyf-b.jpg",
+    "names": [
+     "atk_a",
+     "atk_s",
+     "atk_f",
+     "cast_0",
+     "hurt_0",
+     "down_0",
+     "down_1",
+     "down_2"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "qinwei": {
+  "sheets": [
+   {
+    "src": "gen/qinwei-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ },
+ "daoshi": {
+  "sheets": [
+   {
+    "src": "gen/daoshi-g.jpg",
+    "names": [
+     "run_0",
+     "run_1",
+     "run_2",
+     "run_3",
+     "atk_a",
+     "atk_s",
+     "hurt_0",
+     "down_1"
+    ],
+    "ref": [
+     "hurt_0",
+     86
+    ]
+   }
+  ]
+ }
+}

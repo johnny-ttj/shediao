@@ -1,0 +1,8 @@
+# 依赖（tools/package-lock.json 可还原）
+node_modules/
+__pycache__/
+
+# 构建产物（python build.py 重新生成）
+site/
+deploy-code.txt
+deploy-kv/

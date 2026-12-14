@@ -1,0 +1,138 @@
+{
+ "jinbing": {
+  "src": "gen/jinbing.jpg"
+ },
+ "archer": {
+  "src": "gen/archer.jpg"
+ },
+ "mazei": {
+  "src": "gen/mazei.jpg"
+ },
+ "mzt": {
+  "src": "gen/mzt.jpg"
+ },
+ "sangkun": {
+  "src": "gen/sangkun.jpg"
+ },
+ "chen": {
+  "src": "gen/chen.jpg"
+ },
+ "mei": {
+  "src": "gen/mei.jpg"
+ },
+ "wushi": {
+  "src": "gen/wushi.jpg"
+ },
+ "spear": {
+  "src": "gen/spear.jpg"
+ },
+ "shield": {
+  "src": "gen/shield.jpg"
+ },
+ "hou": {
+  "src": "gen/hou.jpg"
+ },
+ "peng": {
+  "src": "gen/peng.jpg"
+ },
+ "sha": {
+  "src": "gen/sha.jpg"
+ },
+ "lama": {
+  "src": "gen/lama.jpg"
+ },
+ "lamam": {
+  "src": "gen/lamam.jpg"
+ },
+ "liang": {
+  "src": "gen/liang.jpg"
+ },
+ "oyk": {
+  "src": "gen/oyk.jpg"
+ },
+ "wyk": {
+  "src": "gen/wyk.jpg"
+ },
+ "yapu": {
+  "src": "gen/yapu.jpg"
+ },
+ "shenu": {
+  "src": "gen/shenu.jpg"
+ },
+ "ypt": {
+  "src": "gen/ypt.jpg"
+ },
+ "zhou": {
+  "src": "gen/zhou.jpg"
+ },
+ "hong": {
+  "src": "gen/hong.jpg"
+ },
+ "huaying": {
+  "src": "gen/huaying.jpg",
+  "drop_small": 1500
+ },
+ "tiezhang": {
+  "src": "gen/tiezhang.jpg"
+ },
+ "daoke": {
+  "src": "gen/daoke.jpg"
+ },
+ "xz": {
+  "src": "gen/xz.jpg"
+ },
+ "qqz": {
+  "src": "gen/qqz.jpg"
+ },
+ "elder1": {
+  "src": "gen/elder1.jpg"
+ },
+ "elder2": {
+  "src": "gen/elder2.jpg"
+ },
+ "elder3": {
+  "src": "gen/elder3.jpg"
+ },
+ "elder4": {
+  "src": "gen/elder4.jpg",
+  "drop_small": 800
+ },
+ "yinggu": {
+  "src": "gen/yinggu.jpg"
+ },
+ "qqr": {
+  "src": "gen/qqr.jpg"
+ },
+ "yipin": {
+  "src": "gen/yipin.jpg",
+  "drop_small": 200
+ },
+ "wanyan": {
+  "src": "gen/wanyan.jpg",
+  "drop_small": 200
+ },
+ "qinwei": {
+  "src": "gen/qinwei.jpg",
+  "drop_small": 200
+ },
+ "mei2": {
+  "src": "gen/mei2.jpg",
+  "drop_small": 200
+ },
+ "chen2": {
+  "src": "gen/chen2.jpg",
+  "drop_small": 200
+ },
+ "qiu": {
+  "src": "gen/qiu.jpg",
+  "drop_small": 200
+ },
+ "daoshi": {
+  "src": "gen/daoshi.jpg",
+  "drop_small": 200
+ },
+ "oyf2": {
+  "src": "gen/oyf2.jpg",
+  "drop_small": 200
+ }
+}

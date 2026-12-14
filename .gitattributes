@@ -1,0 +1,2 @@
+# 线上页面与源码都是 LF，verify-live 逐字节比对；固定 LF，避免 Windows 检出成 CRLF
+* text=auto eol=lf
