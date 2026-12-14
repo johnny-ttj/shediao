@@ -43,7 +43,7 @@ test('闪避：无敌帧内不受伤，精准闪避加内力并触发慢动作',
   const r2 = g.hitHero(20, h.x + 30, { kb: 200 }, null); assert.strictEqual(r2, 'dodged'); assert.strictEqual(g.qi, 15, '一次闪避只奖励一次');
   run(g, 0.6);
   const r3 = g.hitHero(20, h.x + 30, { kb: 200 }, null);
-  assert.strictEqual(r3, 'hit'); assert.strictEqual(h.hp, h.maxHp - Math.round(20 * 0.6));
+  assert.strictEqual(r3, 'hit'); assert.strictEqual(h.hp, h.maxHp - Math.round(20 * 0.6 * (SD.CH_EDMG[g.chNum] || 1))); // 难度重调：第一回敌人伤害 ×1.24
   assert.ok(h.invuln > 0, '受击后短暂无敌');
 });
 
@@ -120,7 +120,7 @@ test('检查点：触发后记录，死亡从检查点重来并回满', () => {
 test('首领战流程：开战前对话→击败→章末对话→通关事件', () => {
   const g = fresh({ cp: SD.CHAPTERS[0].segs.findIndex(s => s.boss) - 1 });
   const bi = g.bossSegIndex(); g.hero().x = g.ch.segs[bi].at; g.step();
-  assert.strictEqual(g.mode, 'dialog'); g.resume(); assert.ok(g.boss && g.boss.kind === 'meichaofeng');
+  assert.strictEqual(g.mode, 'dialog'); g.resume(); assert.ok(g.dlg && g.dlg.choice, '放过/出手'); g.choose('fight'); assert.ok(g.boss && g.boss.kind === 'meichaofeng');
   g.killEnemy(g.boss, 1); run(g, 2.5);
   assert.strictEqual(g.mode, 'dialog'); assert.strictEqual(g.dlg.tag, 'outro'); g.resume();
   assert.strictEqual(g.mode, 'clear'); assert.ok(g.drain().some(e => e.t === 'clear' && e.unlock === 'dagou'));

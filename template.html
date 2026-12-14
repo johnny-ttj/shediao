@@ -85,6 +85,16 @@ kbd{display:inline-block;min-width:22px;padding:0 5px;border:1px solid #2b231d;b
 .unlock{border:1px solid var(--red);background:rgba(163,32,26,.06);padding:10px;margin:10px 0;text-align:left;border-radius:3px}
 .unlock b{color:var(--red);font-size:18px;letter-spacing:2px}
 #ending .paper{width:min(640px,92vw);padding:22px 26px;text-align:center;max-height:94vh;overflow:auto}
+#dlg .choice{position:absolute;right:14px;top:-62px;display:none;gap:10px}
+#dlg .choice.on{display:flex}
+#dlg .choice .btn{margin:0;padding:8px 22px;font-size:20px;min-width:150px}
+#dlg .choice .btn small{display:block;letter-spacing:1px}
+#endPic{width:100%;max-width:600px;height:auto;display:block;margin:6px auto 4px;border:1px solid #2b231d;border-radius:3px}
+@media (max-height:480px){#endPic{max-height:36vh;width:auto;max-width:100%}#ending .poem{font-size:16px;line-height:1.6;margin:6px 0}#ending .story{font-size:14px;line-height:1.6}}
+#ending .story{font-size:16px;line-height:1.85;margin:8px 0}
+#gallery .paper{width:min(760px,94vw);max-height:92vh;overflow:auto;padding:16px 18px;text-align:center}
+#gallery h2{margin:0 0 6px;letter-spacing:8px}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px;text-align:left}
 #ending .poem{font-size:20px;line-height:2;letter-spacing:4px;margin:10px 0 16px}
 /* 触屏 */
 #touch{position:fixed;inset:0;z-index:10;display:none;pointer-events:none}
@@ -154,6 +164,7 @@ kbd{display:inline-block;min-width:22px;padding:0 5px;border:1px solid #2b231d;b
     <div class="sub2">大漠　王府　桃花岛　铁掌峰　华山</div>
     <button class="btn red" id="bStart">开始游戏</button>
     <button class="btn" id="bSelect">章节选择</button>
+    <button class="btn" id="bGallery">结局图鉴</button>
     <div class="row"><button class="btn" id="bDiff">难度：简单</button><button class="btn" id="bSound">声音：开</button></div>
     <div class="row"><button class="btn" id="bHelp">操作说明</button><button class="btn" id="bReset">重新开始</button></div>
     <button class="btn" id="bArt">人物画风：新版水墨</button>
@@ -215,6 +226,7 @@ kbd{display:inline-block;min-width:22px;padding:0 5px;border:1px solid #2b231d;b
   <canvas id="dlgPic" width="192" height="192"></canvas>
   <div style="flex:1"><div class="nm" id="dlgName"></div><div class="tx" id="dlgText"></div></div>
   <div class="more">▼</div>
+  <div class="choice" id="dlgChoice"><button class="btn" id="bSpare">放过<small></small></button><button class="btn red" id="bFight">出手<small>照常开战</small></button></div>
 </div></div>
 
 <div id="pause" class="ov mini"><div class="paper">
@@ -248,12 +260,25 @@ kbd{display:inline-block;min-width:22px;padding:0 5px;border:1px solid #2b231d;b
 </div></div>
 
 <div id="ending" class="ov"><div class="paper">
-  <h2 style="letter-spacing:10px;margin:0">全书终</h2>
-  <div class="poem">华山论剑定乾坤<br>侠之大者为国为民<br>大漠桃花皆往事<br>一双人影入风尘</div>
+  <h2 id="endName" style="letter-spacing:10px;margin:0">全书终</h2>
+  <canvas id="endPic" width="600" height="230"></canvas>
+  <div class="poem" id="endPoem"></div>
+  <div class="story" id="endStory"></div>
+  <div id="endTip">
   <p>恭喜主公通关全部五回！章节选择里解锁了「隐藏试炼」：洪七公、逆练欧阳锋……</p>
   <p style="font-size:14px">「二周目」：保留境界、天赋、心法，章节重新开始，敌人更强、修为更多。</p>
+  <p style="font-size:14px" id="endHint">回到「章节选择」重打相应回目、做出不同的选择，可以见到别的结局。</p>
+  </div>
   <button class="btn red" id="bNG" style="max-width:260px;margin:10px auto 0">开启二周目</button>
+  <button class="btn" id="bEndGallery" style="max-width:260px;margin:6px auto 0">结局图鉴</button>
   <button class="btn" id="bEndOk" style="max-width:260px;margin:6px auto 0">回到标题</button>
+</div></div>
+
+<div id="gallery" class="ov"><div class="paper">
+  <h2>结局图鉴</h2>
+  <div style="font-size:13px;color:var(--ink2)" id="galSub"></div>
+  <div class="egrid" id="egrid"></div>
+  <button class="btn ghost" id="bGalBack" style="max-width:200px;margin:12px auto 0">返回</button>
 </div></div>
 
 <div id="rest" class="ov"><div class="paper">
@@ -1278,6 +1303,7 @@ function mirrorArms(p) { const o = Object.assign({}, p); o.fa1 = p.ba1; o.fa2 = 
 function enemyPoseOf(e) {
   const a = e.atk, t = e.t;
   let p;
+  { const c = game && game.cine; if (c && !c.flash && c.boss && (e === c.boss || (c.boss.kind === 'mei2' && e.kind === 'chen2'))) { const k = c.t / c.dur; const kind = atkPoseKind(e, (e.def.atks && e.def.atks[0]) || { name: '' }); const ap = AP[kind] || AP.punch; return k < 0.35 ? lerpPose(KP.guard, ap[0], ease(k / 0.35)) : lerpPose(ap[0], ap[1], ease(Math.min(1, (k - 0.35) / 0.4))); } }
   switch (e.state) {
     case 'idle': case 'enter': case 'intro':
       if (Math.abs(e.vx) > 8) { R.runPh[e.id] = (R.runPh[e.id] || 0); p = runPose(R.runPh[e.id], 0.85, 10); if (Math.sign(e.vx) !== e.face) p.lean = -2; }
@@ -1436,6 +1462,14 @@ function drawGhosts() {
   }
 }
 function enemyFigScale(e) { return e.scale * (e.def.h / 80); }
+// 入场过场里首领摆 pose：用它自己的逐帧美术，按 站 → 预备 → 出手 依次亮相（没有逐帧就返回 null，走两姿势/旧版）
+function bossCineFk(e, id) {
+  const c = game && game.cine; if (!c || c.flash || !id || !c.boss) return null;
+  if (e !== c.boss && !(c.boss.kind === 'mei2' && e.kind === 'chen2')) return null;
+  animIndex(); if (!ANIM[id]) return null;
+  const k = c.t / c.dur, seq = k < 0.3 ? ['idle_0', 'atk_a'] : k < 0.62 ? ['atk_a', 'cast_0', 'idle_0'] : ['atk_s', 'cast_0', 'atk_a', 'idle_0'];
+  const n = animFirst(id, ...seq); return n ? { n, dx: 0, dy: 0, sx: 1, sy: 1, rot: false, lift: false } : null;
+}
 function drawEnemy(e, game) {
   if (e.def.skin === 'snake') return drawSnake(e);
   const p = enemyPoseOf(e); const st = STYLES[e.def.skin] || STYLES.jin; const s = enemyFigScale(e);
@@ -1459,7 +1493,7 @@ function drawEnemy(e, game) {
   if ((e.boss || e.elite) && !e.dead) {
     ctx.save(); ctx.globalAlpha = 0.18 + (e.state === 'phase' ? 0.3 : 0); const gr = ctx.createRadialGradient(X, Y - 45 * s, 5, X, Y - 45 * s, 80 * s); gr.addColorStop(0, e.boss ? 'rgba(120,10,10,1)' : 'rgba(40,30,30,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(X, Y - 45 * s, 80 * s, 0, TAU); ctx.fill(); ctx.restore();
   }
-  const info = drawFigure(ctx, X, Y, e.face, s, p, st, { ai: { id: enemyFigId(e), atk: enemyAiAtk(e), owner: e, dt: R.fdt }, flash: e.flash > 0.04, alpha, glow, t: R.time + e.id, weapon: (wk === 'claw' || e._inv) ? null : W, claw: wk === 'claw', noSkirt: e._inv, invDrape: e._inv && !!st.long, wind: e._inv ? 0 : clamp((e.vx || 0) * e.face / 260, -1.2, 1.6), fall: e.y > 1 ? clamp(-(e.vy || 0) / 520, -0.8, 1.4) : 0, pivot: (e.state === 'down' || e.state === 'dead') ? 0 : (e._inv ? 46 : 30) });
+  const info = drawFigure(ctx, X, Y, e.face, s, p, st, { ai: { id: enemyFigId(e), atk: enemyAiAtk(e), owner: e, dt: R.fdt, fk: bossCineFk(e, enemyFigId(e)) }, flash: e.flash > 0.04, alpha, glow, t: R.time + e.id, weapon: (wk === 'claw' || e._inv) ? null : W, claw: wk === 'claw', noSkirt: e._inv, invDrape: e._inv && !!st.long, wind: e._inv ? 0 : clamp((e.vx || 0) * e.face / 260, -1.2, 1.6), fall: e.y > 1 ? clamp(-(e.vy || 0) / 520, -0.8, 1.4) : 0, pivot: (e.state === 'down' || e.state === 'dead') ? 0 : (e._inv ? 46 : 30) });
   // 出招金光
   if (tele && e.t > e.wind * 0.55 && info && p.rot !== 180) {
     const hx = X + e.face * info.hand[0] * s, hy = Y - info.hand[1] * s;
@@ -1828,6 +1862,44 @@ function drawHUD(game, dt) {
   }
   ctx.restore();
 }
+
+// 首领入场过场：上下黑边 + 书法大字（称号 · 名字）+ 一行小字；再战时只是 0.5 秒的名字闪现
+function drawBossCine(game) {
+  const c = game.cine, t = c.t, dur = c.dur, info = c.info;
+  const fin = Math.min(1, t / (dur * 0.18)), fout = Math.min(1, (dur - t) / (dur * 0.18)), a = Math.max(0, Math.min(fin, fout));
+  ctx.save();
+  if (!c.flash) {
+    const bh = V.h * 0.13 * ease(fin);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, V.w, bh); ctx.fillRect(0, V.h - bh, V.w, bh);
+    ctx.fillStyle = 'rgba(8,5,4,' + (0.28 * a) + ')'; ctx.fillRect(0, 0, V.w, V.h);
+  }
+  const portrait = V.h > V.w;
+  const cx = V.w * 0.5, cy = V.h * (c.flash ? 0.22 : (portrait ? 0.27 : 0.30)); // 字幕放在上方，不压住首领
+  const big = Math.min(portrait ? V.w * 0.17 : V.h * 0.17, 78) * (c.flash ? 0.7 : 1);
+  ctx.globalAlpha = a;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  // 竖排称号（左侧小字，红色印章感）
+  const epi = info.epi || '';
+  if (!c.flash && epi) {
+    const es = big * 0.40, ex = cx - big * (info.name.length * 0.56 + 0.9);
+    ctx.font = '700 ' + es + 'px "Noto Serif CJK SC","Songti SC",serif';
+    const chars = epi.split(''), eh = chars.length * es * 1.08 + es * 0.5, ew = es * 1.5;
+    ctx.fillStyle = 'rgba(150,26,20,.92)'; ctx.fillRect(ex - ew / 2, cy - eh / 2 - big * 0.1, ew, eh);
+    ctx.strokeStyle = 'rgba(250,230,190,.8)'; ctx.lineWidth = 1.5; ctx.strokeRect(ex - ew / 2 + 3, cy - eh / 2 - big * 0.1 + 3, ew - 6, eh - 6);
+    ctx.fillStyle = '#fbe9c8'; chars.forEach((ch, i) => ctx.fillText(ch, ex, cy - eh / 2 - big * 0.1 + es * 0.8 + i * es * 1.08));
+  }
+  // 名字：大字，墨色描边 + 宣纸色
+  const slide = (1 - ease(fin)) * 40;
+  ctx.font = '900 ' + big + 'px "Noto Serif CJK SC","Songti SC","STKaiti",serif';
+  ctx.lineJoin = 'round'; ctx.lineWidth = big * 0.10; ctx.strokeStyle = 'rgba(12,8,6,.9)';
+  ctx.strokeText(info.name, cx + slide, cy); ctx.fillStyle = '#f8eed8'; ctx.fillText(info.name, cx + slide, cy);
+  // 金色横线 + 小字
+  const lw = Math.min(V.w * 0.42, big * 5.2) * ease(Math.min(1, t / (dur * 0.5)));
+  ctx.strokeStyle = 'rgba(224,184,96,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - lw / 2, cy + big * 0.72); ctx.lineTo(cx + lw / 2, cy + big * 0.72); ctx.stroke();
+  if (!c.flash && info.sub) { ctx.font = '600 ' + Math.max(13, big * 0.30) + 'px "Noto Serif CJK SC",serif'; ctx.fillStyle = '#f0d28a'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(12,8,6,.8)'; ctx.strokeText(info.sub, cx, cy + big * 1.05); ctx.fillText(info.sub, cx, cy + big * 1.05); }
+  if (!c.flash && t > dur * 0.45) { ctx.font = '500 ' + Math.max(11, big * 0.2) + 'px "Noto Serif CJK SC",serif'; ctx.fillStyle = 'rgba(240,230,210,.75)'; ctx.fillText(IS_TOUCH ? '点击跳过' : '按任意键跳过', V.w - 70, V.h - V.h * 0.13 * 0.5); }
+  ctx.restore();
+}
 function drawBanners(game, dt) {
   ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   // 教学提示
@@ -1965,7 +2037,7 @@ const HINTS = IS_TOUCH ? {
 const DEAD_TIPS = ['首领出招前会闪金光、头上出现招式名，看准了再闪避。', '贴着敌人的招式闪避是“精准闪避”，会加内力。', '一人血少就按“换”让另一人上场，下场的人会慢慢回血。', '首领血条下的金色架势条打空，它会露出破绽，伤害更高。', '红光的招式会把人打倒，最好闪开别硬吃。', '黄蓉的弹指神通适合中近距离点弓手和蛇奴，离太远又费内力又打不疼。', '血不多时别忘了喝葫芦，到土地庙会补满。', '打不过就回土地庙突破境界、点天赋，souls 里练级不丢人。', '红字「霸体」大招打不断，躲开再还手。', '可以在标题页把难度切到「简单」。'];
 
 function show(id, on) { $(id).classList.toggle('on', !!on); }
-function hideAll() { ['title', 'select', 'help', 'card', 'dlg', 'pause', 'dead', 'clear', 'ending', 'rest', 'confirm'].forEach(i => show(i, false)); }
+function hideAll() { ['title', 'select', 'help', 'card', 'dlg', 'pause', 'dead', 'clear', 'ending', 'gallery', 'rest', 'confirm'].forEach(i => show(i, false)); }
 function setInGame(on) { $('pauseBtn').style.display = on ? 'block' : 'none'; $('touch').classList.toggle('on', on && IS_TOUCH); }
 let toastT = 0;
 function toast(s, sec) { const t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), (sec || 2.4) * 1000); }
@@ -2071,6 +2143,47 @@ function buildSelect() {
     tb.appendChild(d);
   });
 }
+
+// ───────── 结局页 / 结局图鉴 ─────────
+function endPortrait(g, sp, x, y, sz, gray) {
+  g.save(); if (gray) g.filter = 'grayscale(1) brightness(.85)';
+  g.fillStyle = 'rgba(247,239,220,.9)'; g.fillRect(x, y, sz, sz); g.strokeStyle = '#2b231d'; g.lineWidth = 2; g.strokeRect(x, y, sz, sz);
+  const sk = SPEAKER_SKIN[sp], im = sk && ART[sk];
+  if (im) { const W = im.naturalWidth, f = ART_FACE[sk] || [0.5, 0.4, 0.8]; const z = Math.min(W, f[2] * W * 1.55); const x0 = clamp(f[0] * W - z / 2, 0, W - z), y0 = clamp(f[1] * W - z * 0.42, 0, W - z); g.drawImage(im, x0, y0, z, z, x, y, sz, sz); }
+  else if (sk) g.drawImage(portrait(sk), x, y, sz, sz);
+  else { g.fillStyle = '#a3201a'; g.fillRect(x + sz * 0.22, y + sz * 0.22, sz * 0.56, sz * 0.56); g.strokeStyle = '#f6e8cf'; g.lineWidth = 3; g.strokeRect(x + sz * 0.27, y + sz * 0.27, sz * 0.46, sz * 0.46); g.fillStyle = '#f6e8cf'; g.font = '900 ' + Math.round(sz * 0.2) + 'px "Noto Serif CJK SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const t = String(sp); g.fillText(t[0], x + sz / 2, y + sz * 0.42); g.fillText(t.slice(1, 2) || '', x + sz / 2, y + sz * 0.62); }
+  g.restore();
+}
+function drawEndingPic(id) {
+  const E = SD.ENDINGS[id], cv = $('endPic'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, id === 'bad' ? '#8d8a86' : id === 'hidden' ? '#e8d9b0' : '#efe2c2'); bg.addColorStop(1, id === 'bad' ? '#575350' : '#d9c497'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = id === 'bad' ? 'rgba(40,38,36,.35)' : 'rgba(60,50,40,.22)'; g.beginPath(); g.moveTo(0, H * 0.62); for (let x = 0; x <= W; x += 40) g.lineTo(x, H * 0.5 + Math.sin(x * 0.021) * 28 + Math.sin(x * 0.07) * 8); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+  if (id === 'good' || id === 'hidden') { g.fillStyle = 'rgba(190,40,30,.8)'; g.beginPath(); g.arc(W * 0.82, H * 0.2, 22, 0, Math.PI * 2); g.fill(); }
+  if (id === 'bad') { g.fillStyle = 'rgba(255,255,255,.75)'; for (let i = 0; i < 90; i++) { const x = (i * 97) % W, y = (i * 53) % H; g.fillRect(x, y, 2.4, 2.4); } }
+  const n = E.cast.length, sz = n >= 5 ? 98 : 124, gap = 14, tw = n * sz + (n - 1) * gap, x0 = (W - tw) / 2, y0 = 22;
+  E.cast.forEach((sp, i) => endPortrait(g, sp, x0 + i * (sz + gap), y0, sz, id === 'bad'));
+  g.fillStyle = id === 'bad' ? '#ece8e2' : '#2b231d'; g.font = '900 30px "Noto Serif CJK SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('— ' + E.name + ' —', W / 2, H - 40);
+}
+function showEnding(id, replay) {
+  const E = SD.ENDINGS[id]; ui.endingId = id; ui.endingReplay = !!replay;
+  if (!replay) { save.endings = save.endings || []; if (save.endings.indexOf(id) < 0) save.endings = save.endings.concat([id]); persist(); }
+  $('endName').textContent = E.name; $('endPoem').innerHTML = E.poem.join('<br>');
+  $('endStory').innerHTML = E.story.map(l => '<div>' + l + '</div>').join('');
+  $('endTip').style.display = replay ? 'none' : 'block'; $('bNG').style.display = replay ? 'none' : 'block';
+  $('bEndOk').textContent = replay ? '返回图鉴' : '回到标题';
+  hideAll(); show('ending', true); ui.mode = 'ending'; drawEndingPic(id);
+}
+function openGallery() {
+  hideAll(); ui.mode = 'gallery'; const seen = save.endings || []; const box = $('egrid'); box.innerHTML = '';
+  $('galSub').textContent = '已见 ' + seen.length + ' / ' + SD.ENDING_IDS.length + ' · 点已解锁的结局可重看；重打相应回目、做出不同的选择，可以见到别的结局';
+  SD.ENDING_IDS.forEach(id => {
+    const E = SD.ENDINGS[id], ok = seen.indexOf(id) >= 0, d = document.createElement('div'); d.className = 'trial' + (ok ? '' : ' lock');
+    d.innerHTML = '<b>' + (ok ? E.name : '？？？') + '</b><br>' + (ok ? E.poem[0] + '…（点击重看）' : '未解锁：' + E.hint);
+    if (ok) d.onclick = () => { sfx('ui'); showEnding(id, true); };
+    box.appendChild(d);
+  });
+  show('gallery', true);
+}
 function showHelp(then) { ui.helpThen = then || null; show('help', true); ui.prevMode = ui.mode; ui.mode = 'help'; }
 
 function startChapter(n, cp, opts) {
@@ -2079,7 +2192,7 @@ function startChapter(n, cp, opts) {
   if (!save.seenHelp && !opts.noHelp) { save.seenHelp = true; persist(); hideAll(); showHelp(() => startChapter(n, cp, opts)); return; }
   prefetchFigChunks(n);
   game = new SD.Game({ chapter: n, cp: cp, diff: save.diff, skills: save.skills, seed: (Math.random() * 1e9) | 0, intro: !opts.noIntro, arenaW: IS_TOUCH ? touchArenaW() : 720,
-    prog: SD.progOf(save), cleared: opts.trial ? (save.trials || []).indexOf(opts.trial) >= 0 : save.cleared.indexOf(n) >= 0, ng: save.ng || 0, trial: opts.trial || null, drop: dropFor(n, opts.trial) });
+    prog: SD.progOf(save), cleared: opts.trial ? (save.trials || []).indexOf(opts.trial) >= 0 : save.cleared.indexOf(n) >= 0, ng: save.ng || 0, trial: opts.trial || null, drop: dropFor(n, opts.trial), choices: save.choices || {}, hidden: SD.hiddenReady(save) });
   ui.trial = opts.trial || null;
   R.parts = []; R.ghosts = []; R.hint = null; R.goT = 0; R.bossCard = null; R.skillCard = null; R.bubble = null; R.flash = null; R.shake = 0; R.hpLag = {}; R.bossLag = 1;
   R.camX = game.hero().x - V.w * 0.42;
@@ -2101,16 +2214,18 @@ function showCard(ch) {
 function closeCard() { if (ui.mode !== 'card') return; clearTimeout(ui.cardTimer); show('card', false); ui.mode = 'play'; }
 
 // 对话
-function openDialog(lines, tag) {
-  ui.mode = 'dialog'; ui.dlg = { lines, i: 0, shown: 0, tag }; show('dlg', true); showLine();
+function openDialog(lines, tag, choice) {
+  ui.mode = 'dialog'; ui.dlg = { lines, i: 0, shown: 0, tag, choice: choice || null }; show('dlgChoice', false); show('dlg', true); showLine();
   game.held = {}; game.buf = {}; releaseTouch();
 }
 function showLine() {
   const d = ui.dlg; const [sp, txt] = d.lines[d.i]; d.shown = 0; d.txt = txt;
   $('dlgName').textContent = SD.SPEAKERS[sp] || sp;
   showLinePic();
-  $('dlgText').textContent = '';
+  $('dlgText').textContent = ''; showChoiceBtns();
 }
+function showChoiceBtns() { const d = ui.dlg, on = !!(d && d.choice && d.i >= d.lines.length - 1 && d.shown >= d.txt.length); $('dlgChoice').classList.toggle('on', on); if (on && !d.cShown) { d.cShown = true; const C = SD.CHOICES[d.choice.key]; $('bSpare').querySelector('small').textContent = d.choice.costs || ''; $('bSpare').firstChild.textContent = '放过' + (IS_TOUCH ? '' : ' (1)'); $('bFight').firstChild.textContent = '出手' + (IS_TOUCH ? '' : ' (2)'); } }
+function pickChoice(v) { const d = ui.dlg; if (!d || !d.choice || !$('dlgChoice').classList.contains('on')) return; sfx(v === 'spare' ? 'shrine' : 'ui'); ui.dlg = null; show('dlg', false); show('dlgChoice', false); ui.mode = 'play'; game.choose(v); }
 function showLinePic() {
   const d = ui.dlg; if (!d) return; const sp = d.lines[d.i][0];
   const pc = $('dlgPic'), g = pc.getContext('2d'); g.clearRect(0, 0, 192, 192);
@@ -2121,15 +2236,16 @@ function showLinePic() {
 }
 function dialogTick(dt) {
   const d = ui.dlg; if (!d) return;
-  if (d.shown < d.txt.length) { d.shown = Math.min(d.txt.length, d.shown + dt * 38); $('dlgText').textContent = d.txt.slice(0, Math.floor(d.shown)); }
+  if (d.shown < d.txt.length) { d.shown = Math.min(d.txt.length, d.shown + dt * 38); $('dlgText').textContent = d.txt.slice(0, Math.floor(d.shown)); if (d.shown >= d.txt.length) showChoiceBtns(); }
 }
 function advanceDialog() {
   const d = ui.dlg; if (!d) return;
-  if (d.shown < d.txt.length) { d.shown = d.txt.length; $('dlgText').textContent = d.txt; return; }
+  if (d.shown < d.txt.length) { d.shown = d.txt.length; $('dlgText').textContent = d.txt; showChoiceBtns(); return; }
+  if (d.choice && d.i >= d.lines.length - 1) { showChoiceBtns(); return; } // 最后一句：只能点按钮
   d.i++; sfx('ui');
   if (d.i >= d.lines.length) closeDialog(); else showLine();
 }
-function closeDialog() { ui.dlg = null; show('dlg', false); ui.mode = 'play'; if (game && game.mode === 'dialog') game.resume(); }
+function closeDialog() { const d = ui.dlg; if (d && d.choice) { d.i = d.lines.length - 1; showLine(); d.shown = d.txt.length; $('dlgText').textContent = d.txt; showChoiceBtns(); return; } ui.dlg = null; show('dlg', false); ui.mode = 'play'; if (game && game.mode === 'dialog') game.resume(); }
 
 function pauseGame() { if (ui.mode !== 'play') return; ui.mode = 'pause'; releaseTouch(); if (game) { game.held = {}; game.buf = {}; } $('pauseInfo').textContent = game ? game.ch.hui + ' ' + game.ch.title + ' · 难度 ' + game.D.name : ''; refreshTitle(); show('pause', true); }
 function resumeGame() { show('pause', false); ui.mode = 'play'; }
@@ -2158,12 +2274,12 @@ function onClear(e) {
   ui.gotManual = null;
   $('clearU').innerHTML = uh; $('clearU').style.display = uh ? 'block' : 'none';
   $('bNext').textContent = e.ch < SD.CHAPTERS.length ? '下一回：' + SD.CHAPTERS[e.ch].title : '观看结局';
-  $('bNext').onclick = () => { sfx('ui'); if (e.ch < SD.CHAPTERS.length) startChapter(e.ch + 1, -1); else { hideAll(); show('ending', true); ui.mode = 'ending'; } };
+  $('bNext').onclick = () => { sfx('ui'); if (e.ch < SD.CHAPTERS.length) startChapter(e.ch + 1, -1); else { showEnding(SD.endingOf(save), false); } };
   show('clear', true); sfx('clear');
 }
 
 // ───────── 事件 → 特效 ─────────
-const DENY = { busy: '招式未收，稍等再按', qi: '内力不足', lock: '尚未习得这门绝招', nochick: '葫芦喝空了（土地庙补满）', full: '体力是满的' };
+const DENY = { busy: '招式未收，稍等再按', qi: '内力不足', lock: '尚未习得这门绝招', nochick: '葫芦喝空了（土地庙补满）', cd: '绝招尚在调息', full: '体力是满的' };
 function handleEvents() {
   if (!game) return;
   const evs = game.drain();
@@ -2195,11 +2311,19 @@ function handleEvents() {
       case 'tell': if (e.sup) { textP(e.x, e.y + 20, '霸体', '#ff8a5a', 18, 0.9); ringP(e.x, e.y - 40, 70, 'rgba(255,90,40,.85)', 0.5, 4); } break;
       case 'go': R.goT = 0.01; break;
       case 'lock': R.goT = 0; break;
-      case 'boss': R.bossCard = { name: e.name, title: e.title, skin: e.skin, t: 0 }; R.bossLag = 1; break;
+      case 'puzzle':
+        if (e.ev === 'ok') { sparks(e.x, 40, 16, '#ffd36a'); textP(e.x, 78, e.n + ' / ' + e.of, '#ffe9a8', 20, 0.9); }
+        else if (e.ev === 'note') { sparks(e.x, 50, 10, '#ffe9a8'); }
+        else if (e.ev === 'bad') { burstInk(e.x, 40, 12, 1, '#7a1010'); R.shake = Math.max(R.shake, 6); R.flash = { c: '180,20,10', a: 0.2 }; textP(e.x, 78, '错了！重来', '#ff7a6a', 22, 1.1); if (e.newHint) toast(e.hint >= 2 ? '答案已写在石碑下方' : '石碑下方多了一条提示', 2.6); }
+        else if (e.ev === 'solved') { R.flash = { c: '255,224,150', a: 0.5 }; for (let k = 0; k < 6; k++) sparks(game.arena ? game.arena.l + 80 + k * ((game.arena.r - game.arena.l - 160) / 5) : 0, 50, 14, '#ffd36a'); toast('机关已破', 2); if (!(save.puzzles || []).includes(e.id)) { save.puzzles = (save.puzzles || []).concat([e.id]); persist(); } }
+        else if (e.ev === 'open') { R.shake = Math.max(R.shake, 7); }
+        break;
+      case 'boss': R.bossLag = 1; if (!e.cine) R.bossCard = { name: e.name, title: e.title, skin: e.skin, t: 0 }; break; // 有入场过场的首领由过场字幕代替旧的登场横幅
       case 'phase': R.bubble = { name: e.name, text: e.line, t: 0 }; R.flash = { c: '160,10,10', a: 0.35 }; ringP(e.x, e.y + 50, 160, 'rgba(200,30,20,.8)', 0.6, 8); break;
       case 'summon': for (let i = 0; i < 10; i++) part({ x: e.x, y: e.y, vx: (Math.random() - 0.5) * 200, vy: Math.random() * 100, life: 0.7, size: 12, color: 'rgba(60,80,40,.35)', type: 'smoke' }); break;
       case 'blink': [e.x, e.x2].forEach(x => { for (let i = 0; i < 10; i++) part({ x, y: e.y, vx: (Math.random() - 0.5) * 160, vy: Math.random() * 140 - 20, life: 0.6, size: 4, color: ['#f2a5b5', '#e98aa0', '#9fd3b8'][i % 3], type: 'petal', rot: Math.random() * 6, vr: 6 }); }); break;
-      case 'dialog': openDialog(e.lines, e.tag); break;
+      case 'dialog': openDialog(e.lines, e.tag, e.choice); break;
+      case 'choice': save.choices = Object.assign({}, save.choices || {}); save.choices[e.key] = e.v; persist(); break;
       case 'death': { if (!ui.trial) { const lost = SD.applyDeath(save, e.ch, e.x); persist(); ui.lost = lost; } else ui.lost = -1; }
         setTimeout(() => { if (game && game.mode === 'dead') { ui.mode = 'dead'; $('deadTip').textContent = DEAD_TIPS[Math.floor(Math.random() * DEAD_TIPS.length)]; $('deadDrop').textContent = ui.lost > 0 ? '遗落修为 ' + ui.lost + '，回到倒下之处可以捡回（再倒下就散了）' : ui.lost === -1 ? '试炼中倒下不会遗落修为' : ''; show('dead', true); releaseTouch(); } }, 700); break;
       case 'clear': onClear(e); break;
@@ -2233,7 +2357,8 @@ window.addEventListener('keydown', ev => {
   audioInit();
   const code = ev.code;
   if (code === 'Space' || code.startsWith('Arrow') || code === 'Tab') ev.preventDefault();
-  if (ui.mode === 'dialog') { if (!ev.repeat && (code === 'Enter' || code === 'Space' || code === 'KeyJ' || code === 'KeyZ')) advanceDialog(); if (code === 'Escape') closeDialog(); return; }
+  if (ui.mode === 'dialog') { if (!ev.repeat && ui.dlg && ui.dlg.choice && (code === 'Digit1' || code === 'Digit2' || code === 'Numpad1' || code === 'Numpad2')) { pickChoice(code.endsWith('1') ? 'spare' : 'fight'); return; } if (!ev.repeat && (code === 'Enter' || code === 'Space' || code === 'KeyJ' || code === 'KeyZ')) advanceDialog(); if (code === 'Escape') closeDialog(); return; }
+  if (game && game.cine && ui.mode === 'play') { if (!ev.repeat) game.skipCine(); return; } // 首领入场过场：任意键跳过，不传给游戏
   if (ui.mode === 'card') { if (code === 'Enter' || code === 'Space' || code === 'KeyJ') closeCard(); return; }
   if (code === 'Escape' || code === 'KeyP') { if (ui.mode === 'play') pauseGame(); else if (ui.mode === 'pause') resumeGame(); else if (ui.mode === 'help') $('bHelpOk').click(); return; }
   if (ui.mode === 'dead' && (code === 'Enter' || code === 'Space')) { $('bDeadRetry').click(); return; }
@@ -2241,6 +2366,7 @@ window.addEventListener('keydown', ev => {
   if (ui.mode === 'play' && game && KEYMAP[code] && !ev.repeat) { if (game.held[KEYMAP[code]]) game.key(KEYMAP[code], false); game.key(KEYMAP[code], true); } // 新按下一定算新按键：即使上次的松开事件丢了也不会卡住
 });
 window.addEventListener('keyup', ev => { if (game && KEYMAP[ev.code]) game.key(KEYMAP[ev.code], false); });
+window.addEventListener('pointerdown', ev => { if (game && game.cine && ui.mode === 'play') { ev.preventDefault(); ev.stopPropagation(); game.skipCine(); } }, true); // 点击/触摸任意处跳过入场过场
 window.addEventListener('blur', () => { if (game) game.held = {}; if (ui.mode === 'play') pauseGame(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && ui.mode === 'play') pauseGame(); });
 
@@ -2281,9 +2407,10 @@ function touchFreeW() { const H = window.innerHeight || 390, s = clamp(H / 420, 
 function touchArenaW() { return Math.round(clamp(touchFreeW() - 10, 500, 700)); }
 function checkRotate() { show('rotate', IS_TOUCH && window.innerHeight > window.innerWidth * 1.05 && !ui.rotIgnore); }
 function touchHudTick() {
-  const wantTouch = IS_TOUCH && !!game && ui.mode === 'play'; const tEl = $('touch'); if (tEl.classList.contains('on') !== wantTouch) tEl.classList.toggle('on', wantTouch);
+  const wantTouch = IS_TOUCH && !!game && ui.mode === 'play' && !game.cine; // 入场过场期间隐藏触屏按键
+  const tEl = $('touch'); if (tEl.classList.contains('on') !== wantTouch) tEl.classList.toggle('on', wantTouch);
   if (!IS_TOUCH || !game) return;
-  const h = game.hero(); const ready = game.has(h.def.skillReq) && game.qi >= game.skillCost(h);
+  const h = game.hero(); const ready = game.has(h.def.skillReq) && game.qi >= game.skillCost(h) && !(h.skillCd > 0);
   TB.skill.classList.toggle('ready', ready); TB.skill.classList.toggle('dis', !game.has(h.def.skillReq));
   TB.swap.classList.toggle('dis', game.swapCd > 0 || game.other().state === 'dead' || game.noSwap());
   TB.item.classList.toggle('dis', game.chickens <= 0);
@@ -2294,10 +2421,14 @@ function touchHudTick() {
 function drawWorld(dt) {
   const h = game.hero(); const theme = game.ch.theme;
   const target = game.arena ? (IS_TOUCH ? game.arena.l - Math.max(6, (touchFreeW() - (game.arena.r - game.arena.l)) / 2) : game.arena.at - V.w / 2) : h.x - V.w * (IS_TOUCH ? 0.36 : 0.42);
-  R.camX += (target - R.camX) * Math.min(1, dt * 6);
+  const cine = game.cine && !game.cine.flash ? game.cine : null;
+  if (cine && cine.boss && !cine.boss.dead) { const bt = cine.boss.x - V.w * 0.5; R.camX += (bt - R.camX) * Math.min(1, dt * 4); } // 入场过场：镜头推向首领
+  else R.camX += (target - R.camX) * Math.min(1, dt * 6);
   let ox = 0, oy = 0;
   if (R.shake > 0.2) { ox = (Math.random() - 0.5) * R.shake; oy = (Math.random() - 0.5) * R.shake; R.shake *= Math.pow(0.0015, dt); } else R.shake = 0;
   ctx.save(); ctx.translate(ox, oy);
+  if (cine && cine.boss && V.h > V.w) { const bh_ = V.h * 0.13; ctx.translate(0, -(bh_ + 30)); } // 竖屏：地面在下黑边后面，整体上移让首领露出来
+  if (cine && cine.boss) { const zk = 1 + 0.22 * ease(Math.min(1, cine.t / (cine.dur * 0.85))); const fx_ = sx(cine.boss.x), fy_ = sy(0) - 55; ctx.translate(fx_, fy_); ctx.scale(zk, zk); ctx.translate(-fx_, -fy_); }
   drawBackground(theme, R.camX, R.time);
   game.ch.segs.forEach((sg, i) => { if (sg.cp) drawShrine(sg.at, game.cpIdx >= i); });
   drawCamp(120);
@@ -2309,6 +2440,7 @@ function drawWorld(dt) {
   if (game.maze && game.arena) { ctx.save(); ctx.fillStyle = 'rgba(240,160,190,.5)'; for (let i = 0; i < 14; i++) { const px = ((i * 97 + R.time * 40) % (V.w + 40)) - 20, py = ((i * 53 + R.time * (30 + i * 3)) % V.h); ctx.beginPath(); ctx.ellipse(px, py, 4, 2.4, R.time + i, 0, TAU); ctx.fill(); } ctx.restore(); }
   drawSplats();
   drawRainMarks(game);
+  drawPuzzle(game);
   for (const e of game.enemies) drawShadow(e.x, e.y, e.w * e.scale * 0.7);
   if (h.state !== 'dead' || true) drawShadow(h.x, h.y, 20);
   drawGhosts();
@@ -2328,8 +2460,71 @@ function drawWorld(dt) {
   if (h.hp < h.maxHp * 0.3 && h.state !== 'dead') { const a = 0.25 + 0.15 * Math.sin(R.time * 6); const g = ctx.createRadialGradient(V.w / 2, V.h / 2, V.h * 0.35, V.w / 2, V.h / 2, V.w * 0.7); g.addColorStop(0, 'rgba(140,0,0,0)'); g.addColorStop(1, 'rgba(140,0,0,' + a + ')'); ctx.fillStyle = g; ctx.fillRect(0, 0, V.w, V.h); }
   if (game.slowT > 0) { ctx.fillStyle = 'rgba(30,40,60,.12)'; ctx.fillRect(0, 0, V.w, V.h); }
   if (R.flash && R.flash.a > 0.01) { ctx.fillStyle = 'rgba(' + R.flash.c + ',' + R.flash.a + ')'; ctx.fillRect(0, 0, V.w, V.h); R.flash.a *= Math.pow(0.002, dt); }
-  drawHUD(game, dt);
+  if (!game.cine) drawHUD(game, dt); else if (game.cine) { /* 入场过场期间隐藏 HUD */ }
   drawBanners(game, dt);
+  if (!game.cine) drawPuzzleBanner(game);
+  if (game.cine) drawBossCine(game);
+}
+
+// ───────── 隐藏试炼·机关（石碑口诀 + 酒坛 / 卦位石 / 铜钟）─────────
+function pzWrap(text, maxW) { const out = []; let cur = ''; for (const ch of text) { if (ctx.measureText(cur + ch).width > maxW && cur) { out.push(cur); cur = ch; } else cur += ch; } if (cur) out.push(cur); return out; }
+function drawPuzzle(game) {
+  const pz = game.puzzle; if (!pz) return;
+  const T = R.time, a = game.arena;
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  // 石碑（竖立在场地左缘内侧，提示的文字在上方横幅里）
+  if (a) { const X = sx(a.l + 34), Y = V.ground; ctx.fillStyle = '#6f6a62'; ctx.strokeStyle = '#2a241e'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X - 20, Y); ctx.lineTo(X - 20, Y - 70); ctx.quadraticCurveTo(X, Y - 92, X + 20, Y - 70); ctx.lineTo(X + 20, Y); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#2a241e'; ctx.font = '900 20px "Noto Serif CJK SC",serif'; ctx.fillText('碑', X, Y - 46); ctx.font = '700 11px "Noto Serif CJK SC",serif'; ctx.fillText('口诀', X, Y - 24); }
+  pz.nodes.forEach((n, i) => {
+    const X = sx(n.x); if (X < -60 || X > V.w + 60) return; const Y = V.ground;
+    const ok = n.ok, bad = n.bad > 0, lit = Math.max(ok ? 1 : 0, Math.min(1, n.lit));
+    const sh = bad ? Math.sin(T * 60) * 4 : 0;
+    ctx.save(); ctx.translate(X + sh, 0);
+    if (lit > 0.05) { const g = ctx.createRadialGradient(0, Y - 34, 4, 0, Y - 34, 62); g.addColorStop(0, 'rgba(255,214,120,' + (0.55 * lit) + ')'); g.addColorStop(1, 'rgba(255,214,120,0)'); ctx.fillStyle = g; ctx.fillRect(-64, Y - 100, 128, 130); }
+    if (bad) { const g = ctx.createRadialGradient(0, Y - 34, 4, 0, Y - 34, 62); g.addColorStop(0, 'rgba(220,40,30,.55)'); g.addColorStop(1, 'rgba(220,40,30,0)'); ctx.fillStyle = g; ctx.fillRect(-64, Y - 100, 128, 130); }
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#1c1410';
+    const body = bad ? '#8a2a20' : lit > 0.3 ? '#e2b85a' : null;
+    if (pz.type === 'order') { // 酒坛
+      ctx.fillStyle = body || '#9a6a3a'; ctx.beginPath(); ctx.moveTo(-12, Y - 54); ctx.bezierCurveTo(-30, Y - 44, -30, Y - 6, -16, Y); ctx.lineTo(16, Y); ctx.bezierCurveTo(30, Y - 6, 30, Y - 44, 12, Y - 54); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#b02a1e'; ctx.beginPath(); ctx.ellipse(0, Y - 56, 14, 6, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f4e6c4'; ctx.beginPath(); ctx.ellipse(0, Y - 28, 12, 14, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#1c1410'; ctx.font = '900 18px "Noto Serif CJK SC",serif'; ctx.fillText(n.label, 0, Y - 27);
+    } else if (pz.type === 'step') { // 卦位石：地面圆盘 + 三爻
+      const r = 24, prog = Math.min(1, n.dwell / 0.5);
+      ctx.fillStyle = body || '#8a847a'; ctx.beginPath(); ctx.ellipse(0, Y + 1, r, 9, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = ok ? '#7a5410' : '#2a241e'; ctx.lineWidth = 3.5;
+      for (let k = 0; k < 3; k++) { const yy = Y - 3 + (k - 1) * 4.2 - 0; const yang = n.bits[k] === '1'; ctx.beginPath(); if (yang) { ctx.moveTo(-14, yy); ctx.lineTo(14, yy); } else { ctx.moveTo(-14, yy); ctx.lineTo(-3, yy); ctx.moveTo(3, yy); ctx.lineTo(14, yy); } ctx.stroke(); }
+      if (prog > 0) { ctx.strokeStyle = '#ffd36a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, Y - 30, 14, -Math.PI / 2, -Math.PI / 2 + prog * TAU); ctx.stroke(); }
+      ctx.lineWidth = 2.5; ctx.strokeStyle = '#1c1410';
+      ctx.fillStyle = '#f8eed8'; ctx.font = '900 20px "Noto Serif CJK SC",serif'; ctx.strokeStyle = 'rgba(12,8,6,.85)'; ctx.lineWidth = 4; ctx.strokeText(n.label, 0, Y - 30); ctx.fillText(n.label, 0, Y - 30);
+    } else { // 铜钟：横梁吊钟
+      const sw = lit > 0.05 ? Math.sin(T * 22) * 2.5 * lit : 0;
+      ctx.strokeStyle = '#3a2a1c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, Y - 118); ctx.lineTo(sw * 0.4, Y - 84); ctx.stroke();
+      ctx.save(); ctx.translate(sw, 0); ctx.lineWidth = 2.5; ctx.strokeStyle = '#1c1410'; ctx.fillStyle = body || '#a8803c';
+      ctx.beginPath(); ctx.moveTo(-9, Y - 84); ctx.bezierCurveTo(-10, Y - 70, -24, Y - 52, -26, Y - 26); ctx.lineTo(26, Y - 26); ctx.bezierCurveTo(24, Y - 52, 10, Y - 70, 9, Y - 84); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, Y - 26, 26, 5, 0, 0, TAU); ctx.fillStyle = '#6a4c1c'; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1c1410'; ctx.font = '900 18px "Noto Serif CJK SC",serif'; ctx.fillText(n.label, 0, Y - 52); ctx.restore();
+    }
+    ctx.restore();
+  });
+  // 落梁（铜钟）
+  if (pz.type === 'bells' && a) { ctx.strokeStyle = '#3a2a1c'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(sx(a.l + 40), V.ground - 120); ctx.lineTo(sx(a.r - 40), V.ground - 120); ctx.stroke(); }
+  ctx.restore();
+}
+function drawPuzzleBanner(game) {
+  const pz = game.puzzle; if (!pz) return;
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const land = V.w > V.h, left = land ? 346 : 8, right = land ? 64 : 8, maxW = Math.min(V.w - left - right, 680), cxb = left + (V.w - left - right) / 2, fs = V.w < 560 ? 15 : 17; ctx.font = '700 ' + fs + 'px "Noto Serif CJK SC",serif';
+  const L = [];
+  L.push(['#f0d28a', pz.title + (pz.state === 'solved' ? ' · 已破' : '')]);
+  if (pz.state === 'show') { L.push(['#f8eed8', pzWrap('留神看钟——哪口亮，哪口响。', maxW - 30)[0]]); L.push(['#cdbf9a', '亮钟次序只演示一遍']); }
+  else { pzWrap(pz.clue, maxW - 30).forEach(l => L.push(['#f8eed8', l])); L.push(['#cdbf9a', pz.how]); }
+  if (pz.hintLv >= 1) pzWrap('提示：' + (pz.hintLv >= 2 ? pz.hint2 : pz.hint1), maxW - 30).forEach(l => L.push(['#ffb070', l]));
+  const lh = fs + 9, pad = 10, h = L.length * lh + pad * 2 + 18, y0 = land ? 52 : 118;
+  ctx.fillStyle = 'rgba(20,14,10,.72)'; ctx.fillRect(cxb - maxW / 2, y0, maxW, h);
+  ctx.strokeStyle = 'rgba(224,184,96,.6)'; ctx.lineWidth = 1.5; ctx.strokeRect(cxb - maxW / 2 + 0.5, y0 + 0.5, maxW - 1, h - 1);
+  L.forEach((l, i) => { ctx.fillStyle = l[0]; ctx.fillText(l[1], cxb, y0 + pad + lh * (i + 0.5)); });
+  // 进度点
+  const n = pz.seq.length, yy = y0 + h - 14; for (let i = 0; i < n; i++) { ctx.beginPath(); ctx.arc(cxb + (i - (n - 1) / 2) * 20, yy, 5.5, 0, TAU); ctx.fillStyle = i < pz.step ? '#ffd36a' : 'rgba(255,255,255,.18)'; ctx.fill(); ctx.strokeStyle = '#1c1410'; ctx.lineWidth = 1.5; ctx.stroke(); }
+  ctx.restore();
 }
 const TITLE_THEMES = ['desert', 'palace', 'peach', 'iron', 'huashan'];
 function drawTitle(dt) {
@@ -2363,7 +2558,7 @@ function frame(now) {
   R.fdt = rdt;
   R.time += rdt;
   try {
-    if (game && ui.mode === 'play') { game.update(rdt); if (debugAuto) autoPlay(game); }
+    if (game && ui.mode === 'play') { game.update(rdt); if (debugAuto && !game.cine) autoPlay(game); }
     if (game && (ui.mode === 'play' || ui.mode === 'dialog')) handleEvents();
     if (ui.mode === 'dialog') dialogTick(rdt);
     if (game) {
@@ -2412,12 +2607,17 @@ on('bQuit', () => showTitle());
 on('bDeadRetry', () => { show('dead', false); retryFromCp(); });
 on('bDeadQuit', () => showTitle());
 on('bClearQuit', () => showTitle());
-on('bEndOk', () => showTitle());
+on('bEndOk', () => { if (ui.endingReplay) openGallery(); else showTitle(); });
+on('bEndGallery', () => { sfx('ui'); openGallery(); });
+on('bGallery', () => { sfx('ui'); show('title', false); openGallery(); });
+on('bGalBack', () => { sfx('ui'); showTitle(); });
 on('bRotIgnore', () => { ui.rotIgnore = true; checkRotate(); });
 $('pauseBtn').addEventListener('click', ev => { ev.preventDefault(); pauseGame(); });
 $('card').addEventListener('click', closeCard);
 $('dlgBox').addEventListener('click', ev => { if (ev.target.id === 'dlgSkip') return; advanceDialog(); });
 on('dlgSkip', () => closeDialog());
+on('bSpare', () => pickChoice('spare')); on('bFight', () => pickChoice('fight'));
+$('dlgChoice').addEventListener('click', ev => ev.stopPropagation());
 document.addEventListener('contextmenu', ev => ev.preventDefault());
 
 // ───────── 调试 / 截图辅助 ─────────

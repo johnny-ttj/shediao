@@ -87,3 +87,22 @@ test('绝招放不出的提示停留约 2.5 秒且有底衬', () => {
   assert.ok(/life: 2\.5, type: 'text', deny: true/.test(tpl));
   assert.ok(/ctx\.globalAlpha = p\.deny \? Math\.min\(1, \(p\.life - p\.t\) \/ 0\.5\) : 1 - k;/.test(tpl));
 });
+
+test('金龙（亢龙有悔）命中敌人不回内力：一群敌人也不回', () => {
+  const g = new SD.Game({ chapter: 1, diff: 'normal', seed: 5, intro: false, skills: ['kanglong'] }); g.drain(); run(g, 30);
+  g.enemies.length = 0; for (let k = 0; k < 5; k++) { const e = g.mkEnemy('jinbing', g.hero().x + 80 + k * 55, 'R'); e.state = 'idle'; g.enemies.push(e); }
+  g.qi = g.qiMax; const c = g.skillCost(g.hero()); g.key('skill', true); g.key('skill', false);
+  for (let i = 0; i < 130; i++) { for (const e of g.enemies) e.hp = e.maxHp = 1e6; if (g.mode === 'dialog') g.resume(); g.step(); }
+  assert.ok(g.qi - (g.qiMax - c) < 8, '放出后内力 ' + Math.round(g.qi) + '，扣费后应为 ' + (g.qiMax - c));
+});
+
+test('绝招不能连放：内力一直是满的、不停按绝招，郭靖/黄蓉 20 秒内最多放 3 次（冷却 8 秒）；金龙命中不再回内力', () => {
+  for (const hero of ['guo', 'huang']) {
+    const g = new SD.Game({ chapter: 3, diff: 'normal', seed: 5, intro: false, skills: ['kanglong', 'dagou', 'shuanglong'] }); g.drain(); run(g, 30);
+    g.activeKey = hero; g.enemies.length = 0;
+    const e = g.mkEnemy('jinbing', g.hero().x + 90, 'R'); e.state = 'idle'; g.enemies.push(e);
+    let casts = 0;
+    for (let i = 0; i < 60 * 20; i++) { e.hp = e.maxHp = 1e6; g.qi = g.qiMax; if (i % 6 === 0) { g.key('skill', true); g.key('skill', false); } if (g.mode === 'dialog') g.resume(); g.step(); casts += g.drain().filter(x => x.t === 'skill').length; }
+    assert.ok(casts >= 2 && casts <= 3, hero + ' 20 秒放出 ' + casts + ' 次');
+  }
+});

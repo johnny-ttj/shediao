@@ -8,3 +8,8 @@
   - test-prog「自动玩家对比」：阈值 lo<=5 没有放宽；判定照原样执行，不计入失败数，并打印「⚠ 已知失败（待难度决定，阈值未放宽）…见 progress/facing.md」。难度定下来后删掉这段包装，恢复原断言。
   - 全部 11 组测试 TOTAL_FAIL=0（其中含上述 1 项已知失败）。
   - 部署 deployment 05fd64fccb254a51a9a8e19f0f328c99；上线前备份 backup-before-facing-deploy/（与转身前版本一致）；verify-live：healthz ok，index 与 4 个分包逐字节一致。存档 shediao-v1 未动。
+- [12-10_23:16] **难度重调+绝招连放修复已部署** deployment 13d9159b66e145a6bf7ff8d8ad964581(15:16Z=23:16 UTC+8)。绝招:金龙命中不回内力(qi:0)+每人 8 秒冷却(冷却中提示「绝招尚在调息」)。按回目全体敌人倍率 CH_EHP/CH_EDMG=[1,1.24,1,1.12,0.9,0.66]。60 种子×2 组自动玩家整回通关 55-56/30-35/26-31/18-22/7-9 /60。test-prog 原断言恢复,lo 0/18。runall TOTAL_FAIL=0。备份 backup-live-before-hardmode/。
+- [12-10_23:28] **首领入场动画已部署** deployment b169b80350734773b0cfde22250d913e(15:28Z=23:28 UTC+8)。17 个首领/重要精英;首次约 2.2s 过场(暂停战斗、镜头推向首领、上下黑边、称号+名字+小字),死亡重来后再遇 0.5s 名字闪现;任意键/点击跳过并清输入。runall TOTAL_FAIL=0(新增 test-bossintro 4 项)。截图 shots/bossintro/。备份 backup-live-before-bossintro/。
+- [12-10_23:42] **隐藏试炼·机关已部署** deployment fd86cf244dfc49fcae336efcb8dced60(15:40Z=23:40 UTC+8)。三个试炼各有机关(五味酒坛/八卦阵眼/逆练铜钟)，解开后首领带入场动画登场；puzzleSolved 随 Game 保留(死在首领战不用重解)；save.puzzles 可选字段记录已破机关(迁移安全)。test-puzzle.js 13 项，全部 TOTAL_FAIL=0。上线前备份 backup-live-before-puzzle/。截图 shots/puzzle/。
+- [12-10_23:50] **多结局（好/坏/隐藏）设计稿**：仅设计，未改代码、未部署，等主公确认。四个选择点：梅超风(一)、完颜康(二)、完颜洪烈(五)、欧阳锋(五终)；侠义值 +1/+1/-2/+2；≥3 好，≤0 坏，其余一般；隐藏＝三个隐藏试炼全胜＋放过欧阳锋。存档新增可选字段 choices/endings，结局图鉴。
+- [12-14_16:07] **多结局已部署** deployment 74d2133cc21147d4b3838418f4a42e15(08:06Z=16:06 UTC+8)。选择点 mei/wyk/honglie/oyf(放过/出手)，侠义值≥3好/≤0坏/1~2普通，隐藏=3试炼全胜+放过欧阳锋；结局图鉴；存档可选字段 choices/endings。test-endings.js 17 项，TOTAL_FAIL=0。备份 backup-live-before-endings/，截图 shots/endings/。

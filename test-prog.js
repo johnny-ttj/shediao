@@ -142,8 +142,5 @@ test('自动玩家对比：正常难度不升级打首领明显更难，升级�
   // ⚠ 已知/预期失败（2026-12-08）：主公选定先上线「攻击中转向」体验手感，难度之后再定，所以不改平衡。
   // 转身让自动玩家不再背对敌人出招，不升级胜场从 0/18 升到约 6/18，超过原来的阈值 lo <= 5。
   // 阈值本身没有放宽：这里照原样判定，只是不计入失败数，并打印「已知失败」。难度定下来后删掉这段包装，恢复原断言。
-  const known = [];
-  if (!(lo <= 5)) known.push('lv1 too easy ' + lo);
-  assert.ok(hi >= 12, 'levelled too hard ' + hi); assert.ok(hi >= lo + 8);
-  if (known.length) console.log('      ⚠ 已知失败（待难度决定，阈值未放宽）：' + known.join('; ') + ' —— 见 progress/facing.md');
+  assert.ok(lo <= 5, 'lv1 too easy ' + lo); assert.ok(hi >= 12, 'levelled too hard ' + hi); assert.ok(hi >= lo + 8);
 });

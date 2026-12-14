@@ -1,5 +1,5 @@
 // 自动玩家：用于验证每章可通关（node bot.js [diff] [skill]）
-const SD = require('./engine.js');
+const SD = require('./engine.js'); SD.autoChoice = SD.autoChoice || 'fight';
 const ACTS = ['left', 'right', 'jump', 'light', 'heavy', 'dodge', 'skill', 'swap', 'item'];
 
 function reachOf(a, e) {

@@ -70,7 +70,7 @@ const MOVES = {
 SD.MOVES = MOVES;
 
 const PROJ = {
-  dragon: { team: 'p', cat: 'skill', kind: 'dragon', speed: 760, w: 130, h: 92, y: 6, dmg: 55, kb: 620, kbY: 260, kd: true, pierce: true, life: 0.95, heavy: true, hs: 6, shake: 8, poise: 70 },
+  dragon: { team: 'p', cat: 'skill', kind: 'dragon', speed: 760, w: 130, h: 92, y: 6, dmg: 55, kb: 620, kbY: 260, kd: true, pierce: true, life: 0.95, heavy: true, hs: 6, shake: 8, poise: 70, qi: 0 }, // 绝招命中不回内力（原来按重击算每个敌人 +6，穿透打一群就回满，能无限连放）
   shock: { team: 'p', cat: 'heavy', kind: 'shock', speed: 620, w: 50, h: 54, y: 0, dmg: 18, kb: 400, pierce: true, life: 0.45, heavy: true },
   pellet: { team: 'p', cat: 'heavy', pelletP: true, kind: 'pellet', speed: 860, w: 18, h: 18, y: 44, dmg: 12, kb: 100, stun: 0.2, life: 0.48, qi: 3, hs: 1 },
   pelletDown: { team: 'p', cat: 'heavy', pelletP: true, kind: 'pellet', speed: 700, vy: -580, w: 18, h: 18, y: 0, dmg: 12, kb: 100, stun: 0.2, life: 0.5, qi: 3, hs: 1 },
@@ -459,6 +459,28 @@ const ENEMIES = {
 
 };
 SD.ENEMIES = ENEMIES;
+// 首领入场动画：重要首领第一次登场时约 2 秒的小过场（称号 + 名字 + 一句小字）
+const BOSS_INTRO = {
+  chenxuanfeng: { epi: '黑风双煞', name: '陈玄风', sub: '铜尸铁骨，刀枪不入' },
+  meichaofeng: { epi: '黑风双煞', name: '梅超风', sub: '目虽盲，耳却灵——九阴白骨爪' },
+  shatongtian: { epi: '鬼门龙王', name: '沙通天', sub: '黄河帮主，水性了得' },
+  ouyangke: { epi: '白驼山少主', name: '欧阳克', sub: '玉面蛇心，灵蛇随行' },
+  wanyankang: { epi: '小王爷', name: '完颜康', sub: '全真剑法，九阴白骨爪' },
+  oyk2: { epi: '白驼山少主', name: '欧阳克', sub: '蛇阵再临' },
+  zhoubotong: { epi: '老顽童', name: '周伯通', sub: '左右互搏，童心未泯' },
+  hong_spar: { epi: '北丐', name: '洪七公', sub: '降龙十八掌，切磋一番' },
+  huangyaoshi: { epi: '东邪', name: '黄药师', sub: '桃花岛主，奇门遁甲' },
+  yinggu: { epi: '神算子', name: '瑛姑', sub: '泥鳅功滑不留手' },
+  qiuqianren: { epi: '铁掌水上飘', name: '裘千仞', sub: '铁掌帮帮主' },
+  wanyanhonglie: { epi: '大金赵王', name: '完颜洪烈', sub: '亲卫环伺，金兵如潮' },
+  mei2: { epi: '黑风双煞', name: '梅超风 · 陈玄风', sub: '前后夹击，复仇而来' },
+  quanzhen: { epi: '全真七子', name: '丘处机', sub: '天罡北斗阵' },
+  qqr2: { epi: '铁掌水上飘', name: '裘千仞', sub: '华山再战，新练铁掌' },
+  ouyangfeng: { epi: '西毒', name: '欧阳锋', sub: '白驼山主，三番变化' },
+  hongqigong: { epi: '北丐', name: '洪七公', sub: '降龙十八掌，全力出手' },
+  oyf_ni: { epi: '逆练九阴', name: '欧阳锋', sub: '走火入魔的西毒' },
+};
+SD.BOSS_INTRO = BOSS_INTRO;
 for (const k in ENEMIES) ENEMIES[k].key = k;
 
 // ───────── 人物（对话） ─────────
@@ -484,7 +506,7 @@ const CHAPTERS = [
       { at: 4500, hint: 'skill', ...W([[['jinbing', 2, 'B'], ['mazei', 1, 'R']], [['archer', 1, 'L'], ['jinbing', 2, 'R']]]) },
       { at: 5200, elite: 'chenxuanfeng', pre: [['chen', '哪来的毛头小子？撞进我黑风双煞的地界，便别想出去了。'], ['guo', '你就是铜尸陈玄风？我七位师父找你们找了好多年！'], ['huang', '他练了一身横练功夫，打不断他的招，先躲开再还手！']], post: [['chen', '贼婆娘……快走……'], ['narr', '陈玄风重伤，借着夜色遁入荒山。']] },
       { at: 5800, cp: true },
-      { at: 6400, boss: 'meichaofeng', pre: [['mei', '玄风……玄风！是谁伤了你？我要他拿命来抵！'], ['huang', '靖哥哥，她双目失明，全凭耳朵听——你一跑动她就知道你在哪；站住不动，她就只能乱抓！'], ['guo', '梅超风，你以活人练爪，今日我替师父们讨个公道！']] }
+      { choice: 'mei', at: 6400, boss: 'meichaofeng', pre: [['mei', '玄风……玄风！是谁伤了你？我要他拿命来抵！'], ['huang', '靖哥哥，她双目失明，全凭耳朵听——你一跑动她就知道你在哪；站住不动，她就只能乱抓！'], ['guo', '梅超风，你以活人练爪，今日我替师父们讨个公道！']] }
     ],
     outro: [['mei', '好……好俊的掌力，你日后……别落到我手里……'], ['narr', '梅超风借着夜色遁去。篝火旁，一位背着葫芦的老叫化闻香而来。'], ['hong', '好香的叫化鸡！小丫头，老叫化白吃你一只鸡，就教你几招棒法抵账。'], ['huang', '谢谢七公！靖哥哥，下一站是金国中都，听说赵王府里聚了一堆怪人呢。']] },
   { id: 2, hui: '第二回', title: '中都王府', couplet: ['中都夜探赵王府', '参仙怒失宝蛇血'], theme: 'palace', unlock: 'feilong',
@@ -504,7 +526,7 @@ const CHAPTERS = [
       { at: 7800, elite: 'ouyangke', pre: [['ouyangke', '黄姑娘，何必跟这傻小子在王府里乱闯？随我回白驼山吧。'], ['huang', '欧阳克，你那些蛇和扇子，吓不倒我！']], post: [['narr', '欧阳克摇着折扇，几个起落已上了屋檐。'], ['huang', '哼，跑得倒快，下回在桃花岛可没这么便宜！']] },
       { at: 8500, ...W([[['wushi', 2, 'B'], ['spear', 1, 'R']], [['shield', 1, 'R'], ['wushi', 1, 'L'], ['archer', 1, 'L']]]) },
       { at: 9100, cp: true },
-      { at: 9700, boss: 'wanyankang', pre: [['wyk', '你就是郭靖？哼，师父总拿你来教训我。'], ['guo', '杨兄弟！你本姓杨，为何要认贼作父？'], ['wyk', '住口！我是大金的小王爷！今日先用全真剑法会会你！']] }
+      { choice: 'wyk', at: 9700, boss: 'wanyankang', pre: [['wyk', '你就是郭靖？哼，师父总拿你来教训我。'], ['guo', '杨兄弟！你本姓杨，为何要认贼作父？'], ['wyk', '住口！我是大金的小王爷！今日先用全真剑法会会你！']] }
     ],
     outro: [['liang', '可恶……老夫还会回来的！'], ['narr', '王府乱成一团。二人从后园脱身，洪七公早在墙头等候。'], ['hong', '傻小子，老叫化再传你一掌——飞龙在天！纵身而起，凌空劈下。'], ['guo', '多谢师父！'], ['huang', '靖哥哥，跟我回桃花岛见我爹爹吧。不过……他脾气可古怪了。']] },
   { id: 3, hui: '第三回', title: '桃花岛', couplet: ['桃花影落飞神剑', '碧海潮生按玉箫'], theme: 'peach', unlock: 'mantian',
@@ -548,7 +570,7 @@ const CHAPTERS = [
       { at: 760, ...W([[['shenu', 1, 'R'], ['snake', 2, 'R']], [['tiezhang', 1, 'L'], ['daoke', 1, 'R']]]) },
       { at: 1400, elite: 'yipin', narrow: 460, pre: [['narr', '华山长空栈道，木板只容两人并行，脚下便是万丈深渊。'], ['yipin', '西夏一品堂在此！这栈道就是你们的葬身之地！'], ['huang', '路窄，躲闪的余地小，看准了再闪！']] },
       { at: 2000, cp: true },
-      { at: 2700, elite: 'wanyanhonglie', adds: [['qinwei', 2, 'B']], pre: [['wanyan', '郭靖！你坏我大事一次又一次。亲卫，护驾！金兵，给我上！'], ['guo', '完颜洪烈！你害我杨叔叔一家，今天跑不了了！']] },
+      { choice: 'honglie', at: 2700, elite: 'wanyanhonglie', adds: [['qinwei', 2, 'B']], pre: [['wanyan', '郭靖！你坏我大事一次又一次。亲卫，护驾！金兵，给我上！'], ['guo', '完颜洪烈！你害我杨叔叔一家，今天跑不了了！']] },
       { at: 3300, ...W([[['jinbing', 2, 'B'], ['spear', 1, 'R']], [['shenu', 1, 'L'], ['daoke', 1, 'R'], ['snake', 2, 'L']]]) },
       { at: 4000, elite: 'mei2', with: ['chen2'], pincer: true, pre: [['mei', '小贼，你在大漠伤了我玄风，这笔账今日一并清算！'], ['chen', '贼婆娘，你在前，我在后，一个也别放走！'], ['huang', '他们一前一后夹过来了！别被夹在中间！']] },
       { at: 4600, cp: true },
@@ -557,21 +579,65 @@ const CHAPTERS = [
       { at: 6500, elite: 'qqr2', pre: [['qqr', '上次是我大意。华山之上，让你见识新练成的铁掌！'], ['guo', '你还敢来！']] },
       { at: 7100, ...W([[['shenu', 2, 'B'], ['snake', 3, 'B']], [['daoke', 2, 'B'], ['tiezhang', 1, 'R']]]) },
       { at: 7700, cp: true },
-      { at: 8400, boss: 'ouyangfeng', pre: [['oyf', '九阴真经，天下第一……小子，你背的经文，原来都是假的？！'], ['huang', '是你自己练岔啦，老毒物。'], ['oyf', '少啰嗦！今日华山之上，我欧阳锋才是天下第一！'], ['guo', '蓉儿，我们一起上！']] }
+      { choice: 'oyf', at: 8400, boss: 'ouyangfeng', pre: [['oyf', '九阴真经，天下第一……小子，你背的经文，原来都是假的？！'], ['huang', '是你自己练岔啦，老毒物。'], ['oyf', '少啰嗦！今日华山之上，我欧阳锋才是天下第一！'], ['guo', '蓉儿，我们一起上！']] }
     ],
     outro: [['oyf', '我……是谁？我是谁？……'], ['narr', '欧阳锋狂笑着奔下山去，风雪中只余回声。'], ['hong', '好！好小子！老叫化这辈子最得意的，就是收了你这徒儿。'], ['guo', '师父，我只盼天下太平，百姓不再受苦。'], ['hong', '嗯——侠之大者，为国为民。你记住这句话。'], ['huang', '靖哥哥，那我们以后去哪儿？'], ['guo', '你去哪儿，我便去哪儿。']] }
 ];
 SD.CHAPTERS = CHAPTERS;
 // 隐藏试炼（章节选择里解锁后可随时挑战，可反复刷修为）
 const TRIALS = [
-  { id: 'hongqigong', name: '洪七公·全力', sub: '二周目强化 · 北丐不留手', boss: 'hongqigong', ch: 5, hp: 1.3, dmg: 1.15, needText: '看完结局（或二周目）', need: s => s.ending || s.ng > 0,
+  { id: 'hongqigong', name: '洪七公·全力', sub: '二周目强化 · 北丐不留手', boss: 'hongqigong', ch: 5, puzzle: { type: 'order', pen: 'tiezhang' }, hp: 1.3, dmg: 1.15, needText: '看完结局（或二周目）', need: s => s.ending || s.ng > 0,
     pre: [['hong', '靖儿、蓉儿，师父手痒了！今天不许留手，把老叫化教的都使出来！'], ['huang', '七公，输了可得请我们吃叫化鸡！']], outro: [['hong', '哈哈哈，青出于蓝！这降龙十八掌的全本，传给你了。']] },
-  { id: 'hys_ng', name: '黄药师·全力', sub: '二周目强化 · 东邪认真了', boss: 'huangyaoshi', ch: 3, hp: 1.6, dmg: 1.2, needText: '看完结局（或二周目）', need: s => s.ending || s.ng > 0,
+  { id: 'hys_ng', name: '黄药师·全力', sub: '二周目强化 · 东邪认真了', boss: 'huangyaoshi', ch: 3, puzzle: { type: 'step', pen: 'huaying' }, hp: 1.6, dmg: 1.2, needText: '看完结局（或二周目）', need: s => s.ending || s.ng > 0,
     pre: [['hys', '上回只用了三成功力。这回，我要看看你配不配得上蓉儿。'], ['guo', '岳父……黄岛主，请赐教！']], outro: [['hys', '嗯……不错。蓉儿，这小子我认了。']] },
-  { id: 'oyf_ni', name: '逆练欧阳锋', sub: '最终隐藏 · 九阴倒转', boss: 'oyf_ni', ch: 5, needText: '击败洪七公·全力（或二周目）', need: s => (s.trials || []).indexOf('hongqigong') >= 0 || s.ng > 0,
+  { id: 'oyf_ni', name: '逆练欧阳锋', sub: '最终隐藏 · 九阴倒转', boss: 'oyf_ni', ch: 5, puzzle: { type: 'bells', pen: 'snake' }, needText: '击败洪七公·全力（或二周目）', need: s => (s.trials || []).indexOf('hongqigong') >= 0 || s.ng > 0,
     pre: [['oyf', '嘿嘿……我练成了！倒过来练，九阴真经才是真的！'], ['huang', '老毒物，你连自己是谁都不记得了。'], ['guo', '蓉儿，这一战，我们一起！']], outro: [['narr', '欧阳锋倒立着狂笑远去，华山之巅，风雪渐歇。'], ['huang', '靖哥哥，这下天下第一是我们的啦。']] }
 ];
 SD.TRIALS = TRIALS;
+// ───────── 多结局：四个选择点 / 侠义值 / 结局 ─────────
+// 首领战前对话最后问「放过 / 出手」。放过 = 不打这一场：没有这场的修为、心法（首领掉落）；章节通关本身的武功照给（那是进度，不是首领奖励）。
+// 侠义值 = 各选择点之和；没记录的选择点一律按「出手」算（旧存档没有 choices → 恰好是 1 分 = 普通结局）。
+const CHOICES = {
+  mei: { ch: 1, spare: 1, fight: 0, final: true,
+    prompt: [['narr', '梅超风双目已盲，又痛失丈夫，杀气里竟带着几分凄惶。放过她，还是出手？']],
+    lines: [['guo', '梅超风，你已痛失丈夫，我不为难你。走吧，往后别再害人。'], ['mei', '……你为什么不杀我？'], ['narr', '梅超风怔了片刻，借着夜色遁去。篝火旁，一位背着葫芦的老叫化闻香而来。'], ['hong', '好香的叫化鸡！小丫头，老叫化白吃你一只鸡，就教你几招棒法抵账。'], ['huang', '谢谢七公！靖哥哥，下一站是金国中都，听说赵王府里聚了一堆怪人呢。']],
+    costs: '不战 · 无这场的修为与心法' },
+  wyk: { ch: 2, spare: 1, fight: 0, final: true,
+    prompt: [['narr', '完颜康本姓杨，是郭靖结义的兄弟。放过他，还是出手？']],
+    lines: [['guo', '杨兄弟，你本姓杨。今日我不对你出手，盼你回头。'], ['wyk', '……哼！谁要你可怜！'], ['narr', '完颜康转身没入夜色。王府乱成一团，二人从后园脱身，洪七公早在墙头等候。'], ['hong', '傻小子，老叫化再传你一掌——飞龙在天！纵身而起，凌空劈下。'], ['guo', '多谢师父！'], ['huang', '靖哥哥，跟我回桃花岛见我爹爹吧。不过……他脾气可古怪了。']],
+    costs: '不战 · 无这场的修为与心法' },
+  honglie: { ch: 5, spare: -2, fight: 1, final: false,
+    prompt: [['narr', '完颜洪烈害死了郭啸天、杨铁心。放过他，还是出手？']],
+    lines: [['guo', '……杀了你，杨叔叔一家也回不来。你走吧。'], ['wanyan', '哼，不识抬举！亲卫，撤！'], ['huang', '靖哥哥，放虎归山，只怕后患无穷……']],
+    costs: '不战 · 无这场的修为' },
+  oyf: { ch: 5, spare: 2, fight: 0, final: true,
+    prompt: [['narr', '欧阳锋已疯，认不得自己是谁。放过他，还是出手？']],
+    promptHidden: [['narr', '你心里默诵着九阴真经全本——或许，还有别的办法。']],
+    lines: [['guo', '欧阳先生，你已走火入魔，我不与你动手。'], ['oyf', '我……是谁？我是谁？……'], ['narr', '欧阳锋狂笑着奔下山去，风雪中只余回声。'], ['hong', '好小子！这一手比打赢还难。老叫化这辈子最得意的，就是收了你这徒儿。'], ['guo', '师父，我只盼天下太平，百姓不再受苦。'], ['hong', '嗯——侠之大者，为国为民。你记住这句话。'], ['huang', '靖哥哥，那我们以后去哪儿？'], ['guo', '你去哪儿，我便去哪儿。']],
+    linesHidden: [['guo', '欧阳前辈，你倒着练，经就是反的。晚辈把原文念给你听。'], ['narr', '郭靖盘膝而坐，一字一句念出九阴真经原文，掌心抵住欧阳锋后心，替他理顺逆行的经脉。'], ['oyf', '原来……经是这么念的。……小子，多谢。'], ['narr', '欧阳锋清醒了片刻，起身，一步步走下山去，再没回头。风雪尽头，东邪、北丐都在等他。'], ['hong', '老毒物，你也有今天。'], ['hys', '五绝一场，原来是比谁先放下。']],
+    costs: '不战 · 无这场的修为与心法' }
+};
+SD.CHOICES = CHOICES;
+const ENDINGS = {
+  normal: { name: '全书终', poem: ['华山论剑定乾坤', '侠之大者为国为民', '大漠桃花皆往事', '一双人影入风尘'], cast: ['guo', 'huang', 'hong'], hint: '通关全部五回（侠义值 1～2）',
+    story: ['华山论剑落幕，欧阳锋狂笑远去，风雪渐歇。', '洪七公：侠之大者，为国为民。你记住这句话。', '郭靖：蓉儿，你去哪儿，我便去哪儿。'] },
+  good: { name: '侠之大者', poem: ['宅心仁厚放一线', '义薄云天自有天', '襄阳城头风烈烈', '侠之大者在人间'], cast: ['guo', 'huang', 'hong'], hint: '侠义值 3 以上：多放过值得放过的人，别放走完颜洪烈',
+    story: ['欧阳锋狂笑远去，华山之巅，风雪渐歇。', '洪七公：好小子，老叫化这辈子最得意的，就是收了你这徒儿。', '郭靖：我只盼天下太平，百姓不再受苦。', '洪七公：侠之大者，为国为民。', '三人并肩立在山巅，身后是万里河山。'] },
+  bad: { name: '风雪孤行', poem: ['一念之仁成大患', '放虎归山血染城', '华山风雪孤灯影', '此身此恨向谁倾'], cast: ['guo'], hint: '侠义值 0 以下：放走了完颜洪烈',
+    story: ['华山论剑已散，山下却烽烟再起。', '放走的完颜洪烈带着金兵反扑，百姓流离。', '黄蓉：靖哥哥，你的手……为何在抖？', '郭靖独坐雪中，无人说话。'] },
+  hidden: { name: '九阴归一', poem: ['九阴本是度人经', '倒练顺念皆归一', '五绝华山同立雪', '天下无争是真名'], cast: ['hys', 'oyf', 'hong', '南帝', '重阳'], hint: '打赢三个隐藏试炼，并在华山放过欧阳锋',
+    story: ['五绝齐聚华山，欧阳锋倒练九阴，早已入魔。', '郭靖不杀他，用九阴真经原文替他理顺经脉。', '欧阳锋清醒了片刻，说了一句：「原来，经是这么念的。」', '东邪、西毒、南帝、北丐、中神通同立雪中，再无人出手。', '这一回，华山论剑，没有输家。'] }
+};
+SD.ENDINGS = ENDINGS;
+SD.ENDING_IDS = ['normal', 'good', 'bad', 'hidden'];
+SD.xiaScore = function (choices) { let n = 0; for (const k in CHOICES) { const C = CHOICES[k]; n += choices && choices[k] === 'spare' ? C.spare : C.fight; } return n; };
+SD.hiddenReady = function (save) { const t = (save && save.trials) || []; return TRIALS.every(x => t.indexOf(x.id) >= 0); };
+SD.endingOf = function (save) {
+  const c = (save && save.choices) || {};
+  if (c.oyf === 'spare' && SD.hiddenReady(save)) return 'hidden';
+  const n = SD.xiaScore(c); return n >= 3 ? 'good' : n <= 0 ? 'bad' : 'normal';
+};
+
 SD.trialUnlocked = function (save, id) { const t = TRIALS.find(x => x.id === id); return !!(t && t.need(save)); };
 SD.CHAPTER_COUNT = CHAPTERS.length;
 
@@ -615,6 +681,9 @@ SD.parseSave = function (str) {
   if (o.v !== 2) return SD.migrateV1(d, o);
   if (o.migrated) d.migrated = 1;
   if (Number.isInteger(o.ng)) d.ng = clamp(o.ng, 0, 9);
+  if (o.choices && typeof o.choices === 'object' && !Array.isArray(o.choices)) { d.choices = {}; for (const k in CHOICES) if (o.choices[k] === 'spare' || o.choices[k] === 'fight') d.choices[k] = o.choices[k]; }
+  if (Array.isArray(o.endings)) d.endings = o.endings.filter(k => SD.ENDING_IDS.indexOf(k) >= 0).filter((k, i, a) => a.indexOf(k) === i);
+  if (Array.isArray(o.puzzles)) d.puzzles = o.puzzles.filter(k => TRIALS.some(t => t.id === k)).filter((k, i, a) => a.indexOf(k) === i);
   if (Array.isArray(o.trials)) d.trials = o.trials.filter(k => TRIALS.some(t => t.id === k)).filter((k, i, a) => a.indexOf(k) === i);
   // —— v2 字段校验 ——
   if (Number.isFinite(o.lv)) d.lv = clamp(Math.floor(o.lv), 1, LV_MAX);
@@ -637,7 +706,7 @@ SD.clearSave = function (storage) { try { storage.removeItem(SAVE_KEY); } catch 
 // 二周目：保留境界、修为、天赋、心法、试炼与武功；章节进度清零；敌人更强（血 ×(1+0.6×周目)、伤害 ×(1+0.35×周目)、修为 ×(1+0.5×周目)）
 SD.startNewGamePlus = function (save) {
   const s = SD.parseSave(JSON.stringify(save));
-  s.ng = Math.min(9, (s.ng || 0) + 1); s.cleared = []; s.maxCh = 1; s.cur = null; s.ending = false; s.drop = null;
+  s.ng = Math.min(9, (s.ng || 0) + 1); s.cleared = []; s.maxCh = 1; s.cur = null; s.ending = false; s.drop = null; if (s.choices) s.choices = {};
   return s;
 };
 SD.NG = { hp: 0.6, dmg: 0.35, xp: 0.5 };
@@ -662,6 +731,9 @@ SD.LV_MAX = LV_MAX;
 // 后几回首领精英的额外压力（第四版：升级后第五回不再偏简单）
 SD.CH_HP = [1, 1, 1, 1, 1.45, 1.35];
 SD.CH_DMG = [1, 1, 1, 1, 1.1, 1.38];
+// 难度重调（2026-12-10）：按回目给全体敌人（小兵 + 精英/首领）的体力/伤害倍率，曲线平缓：第三回偏简单要加难，第四、五回偏难要放宽
+SD.CH_EHP = [1, 1.24,1,1.12,0.9,0.66];
+SD.CH_EDMG = [1, 1.24,1,1.12,0.9,0.66];
 SD.levelCost = function (lv) { lv = Math.max(1, lv | 0); return Math.round(90 + 55 * (lv - 1) + 4 * (lv - 1) * (lv - 1)); };
 SD.LV_HP = { guo: 5, huang: 4 }; // 每级体力
 SD.LV_DMG = 0.02;                 // 每级伤害 +2%
@@ -811,10 +883,12 @@ function Game(opts) {
   this.drop = opts.drop || null;             // 本章遗落的修为 {x, amt}
   this.xpRun = 0;
   this.ng = clamp((opts.ng | 0), 0, 9);
+  this.puzzle = null; this.puzzleSolved = {}; this.choices = Object.assign({}, opts.choices || {}); this.hidden = !!opts.hidden; this.choiceSeg = null;
   this.trial = opts.trial ? TRIALS.find(t => t.id === opts.trial) || null : null;
   this.skills = new Set(['kanglong'].concat(opts.skills || []));
   this.rand = mkRng(opts.seed || 12345);
   this.events = [];
+  this.introSeen = {}; this.cine = null;
   this.held = {}; this.buf = {};
   this.uid = 1;
   this.arenaW = clamp(opts.arenaW || ARENA_W, 480, 900);
@@ -839,7 +913,7 @@ G.loadChapter = function (chNum, cpIdx, showIntro) {
     const T = this.trial, base = CHAPTERS[T.ch - 1];
     this.chNum = T.ch;
     this.ch = { id: T.ch, hui: '隐藏试炼', title: T.name, couplet: [T.sub, ''], theme: base.theme, unlock: null, intro: null, outro: T.outro, trial: T.id,
-      segs: [{ at: 420, boss: T.boss, duo: T.duo, pre: T.pre }] };
+      segs: [{ at: 420, puzzle: T.puzzle }, { at: 420, boss: T.boss, duo: T.duo, pre: T.pre }] };
     cpIdx = -1;
   } else {
   this.chNum = clamp(chNum | 0, 1, CHAPTERS.length);
@@ -855,17 +929,18 @@ G.loadChapter = function (chNum, cpIdx, showIntro) {
 
 G.restart = function (showIntro) {
   const D = this.D;
-  ['guo', 'huang'].forEach(k => { const h = this.heroes[k]; h.hp = h.maxHp; h.state = 'idle'; h.t = 0; h.move = null; h.invuln = 0; h.vx = h.vy = 0; h.y = 0; h.reviveT = 0; h.counterT = 0; h.dodgeBuffT = 0; h.lastStand = !!h.M.lastStand; });
+  ['guo', 'huang'].forEach(k => { const h = this.heroes[k]; h.hp = h.maxHp; h.state = 'idle'; h.t = 0; h.move = null; h.invuln = 0; h.vx = h.vy = 0; h.y = 0; h.reviveT = 0; h.counterT = 0; h.dodgeBuffT = 0; h.skillCd = 0; h.lastStand = !!h.M.lastStand; });
   this.qi = Math.min(this.qiMax, Math.max(this.qi, 40 + this.M.team.qiStart));
   this.chickens = this.gourdMax();
   this.enemies = []; this.projs = [];
   this.segIdx = this.cpIdx + 1;
   const sx = this.cpIdx >= 0 ? this.ch.segs[this.cpIdx].at : 120;
   ['guo', 'huang'].forEach(k => { this.heroes[k].x = sx; this.heroes[k].face = 1; });
-  this.arena = null; this.wave = null; this.boss = null; this.bossSeg = null; this.bossDeadT = -1;
+  this.arena = null; this.wave = null; this.boss = null; this.bossSeg = null; this.bossDeadT = -1; this.puzzle = null;
   this.spar = false; this.maze = false; this.form = null; this.relay = null; this.wrapT = 0;
   this.escort = false; for (let i = 0; i <= this.cpIdx; i++) { const sg = this.ch.segs[i]; if (sg && sg.escort) this.escort = sg.escort === 'start'; }
   if (this.escort) this.activeKey = 'guo';
+  this.cine = null;
   this.mode = 'play'; this.time = 0; this.hitstop = 0; this.slowT = 0; this.slowScale = 1; this.acc = 0;
   this.swapCd = 0; this.deathT = -1; this.dlg = null; this.held = {}; this.buf = {};
   this.stats = this.stats || { deaths: 0, perfect: 0, time: 0 };
@@ -925,14 +1000,16 @@ G.key = function (action, down) {
   if (down && (action === 'left' || action === 'right')) { this.lastDir = action === 'right' ? 1 : -1; this.lastDirT = DIR_MEM; }
 };
 
-G.dialog = function (lines, then, tag) { this.mode = 'dialog'; this.dlg = { lines, then, tag }; this.emit({ t: 'dialog', lines, tag: tag || '' }); };
+G.dialog = function (lines, then, tag, choice) { this.mode = 'dialog'; this.dlg = { lines, then, tag, choice: choice || null }; this.emit({ t: 'dialog', lines, tag: tag || '', choice: choice || null }); };
 G.resume = function () {
   if (this.mode !== 'dialog') return;
+  if (this.dlg && this.dlg.choice) { if (SD.autoChoice) this.choose(SD.autoChoice); return; } // 选择没做完不能关对话（否则场地锁着没有首领 → 卡死）；SD.autoChoice 只给测试/自动玩家用
   const d = this.dlg; this.dlg = null; this.mode = 'play'; this.held = {}; this.buf = {};
   if (d && d.then) d.then.call(this);
 };
 
 G.update = function (dt) {
+  if (this.cine) { if (this.mode !== 'play') return 0; this.cine.t += Math.min(dt, 0.1); if (this.cine.t >= this.cine.dur) this.endCine(); return 0; }
   if (this.mode !== 'play') return 0;
   dt = Math.min(dt, 0.1);
   let scale = 1;
@@ -953,6 +1030,7 @@ G.step = function () {
   if (this.lastDirT > 0) { this.lastDirT -= DT; if (this.lastDirT <= 0) this.lastDir = 0; }
   if (this.hitstop > 0) { this.hitstop--; return; }
   this.stepHero();
+  this.stepPuzzle();
   this.stepInactive();
   for (let i = 0; i < this.enemies.length; i++) this.stepEnemy(this.enemies[i]);
   this.separate();
@@ -1052,12 +1130,14 @@ G.tryActions = function (h, grounded, inAttack) {
   return false;
 };
 
+const SKILL_CD = 8; // 绝招冷却（秒，从放出算起），两个角色各自计时：大招不能连放
 // 放绝招：成功返回 true；内力不够/未习得则吃掉这次按键并提示，返回 false
 G.castSkill = function (h, grounded) {
   const d = h.def, cost = this.skillCost(h);
+  if (h.skillCd > 0 && this.has(d.skillReq)) { this.consume('skill'); this.emit({ t: 'deny', why: 'cd' }); return false; } // 绝招冷却中
   const ok = this.has(d.skillReq) && this.qi >= cost;
   this.consume('skill');
-  if (ok) { this.qi -= cost; h.vy = grounded ? 0 : Math.max(h.vy, 0); this.startMove(h, d.skill); this.emit({ t: 'skill', hero: h.key, name: SKILLS[d.skillReq].name }); return true; }
+  if (ok) { h.skillCd = SKILL_CD; this.qi -= cost; h.vy = grounded ? 0 : Math.max(h.vy, 0); this.startMove(h, d.skill); this.emit({ t: 'skill', hero: h.key, name: SKILLS[d.skillReq].name }); return true; }
   this.emit({ t: 'deny', why: this.has(d.skillReq) ? 'qi' : 'lock' });
   return false;
 };
@@ -1094,6 +1174,7 @@ G.stepHero = function () {
   h.t += DT; if (h.invuln > 0) h.invuln -= DT; if (h.flash > 0) h.flash -= DT; if (h.counterT > 0) h.counterT -= DT; if (h.dodgeBuffT > 0) h.dodgeBuffT -= DT;
   if (h.slowT > 0) h.slowT -= DT; if (h.sealed && h.state !== 'hurt') h.sealed = false;
   if (this.swapCd > 0) this.swapCd -= DT;
+  for (const k in this.heroes) if (this.heroes[k].skillCd > 0) this.heroes[k].skillCd -= DT;
   if (h.comboT > 0) h.comboT -= DT;
   let grounded = h.y <= 0 && h.vy <= 0;
   const dir = this.inputDir();
@@ -1151,6 +1232,7 @@ G.stepHero = function () {
             if (e.dead || h.hitSets[i].has(e.id)) continue;
             if (overlap(box, this.eBox(e))) { h.hitSets[i].add(e.id); this.damageEnemy(e, hit, h.x, h, m.cat); }
           }
+          if (this.puzzle) this.puzzleStrike(box);
         }
       }
       if (m.spawn) m.spawn.forEach((s, i) => { if (!h.spawned[i] && h.t >= s.t) { h.spawned[i] = true; this.spawnHeroProj(h, s.proj); } });
@@ -1424,7 +1506,7 @@ G.hitHero = function (dmg, srcX, o, attacker) {
   }
   const big = o.big || (attacker && (attacker.boss || attacker.elite));
   const M = h.M; let dr = M.dr + (M.rage && h.hp < h.maxHp * 0.3 ? 0.15 : 0);
-  let d = dmg * D.enemyDmg * (1 + SD.NG.dmg * this.ng) * (big ? D.bossDmg : 1) * (big && this.trial && this.trial.dmg ? this.trial.dmg : 1) * (big && !this.trial ? SD.CH_DMG[this.chNum] || 1 : 1) * (this.has('jiuyin') ? 0.75 : 1) * (1 - Math.min(0.6, dr));
+  let d = dmg * D.enemyDmg * (1 + SD.NG.dmg * this.ng) * (big ? D.bossDmg : 1) * (big && this.trial && this.trial.dmg ? this.trial.dmg : 1) * (big && !this.trial ? SD.CH_DMG[this.chNum] || 1 : 1) * (SD.CH_EDMG[this.chNum] || 1) * (this.has('jiuyin') ? 0.75 : 1) * (1 - Math.min(0.6, dr));
   const armor = h.state === 'attack' && h.move && h.move.armor && !o.kd;
   const charging = h.state === 'charge' && h.t > 0.15 && !o.kd;
   if (armor || charging) d *= 0.6;
@@ -1473,7 +1555,7 @@ G.heroDown = function (h) {
 G.mkEnemy = function (kind, x, side) {
   const d = ENEMIES[kind];
   const big = d.boss || d.elite;
-  const hpMul = (big ? this.D.bossHp * 1.2 : (this.D.minionHp || 1)) * (1 + SD.NG.hp * this.ng) * (big && this.trial && this.trial.hp ? this.trial.hp : 1) * (big && !this.trial ? SD.CH_HP[this.chNum] || 1 : 1); const poiseMul = big ? 2.2 : 1;
+  const hpMul = (big ? this.D.bossHp * 1.2 : (this.D.minionHp || 1)) * (1 + SD.NG.hp * this.ng) * (big && this.trial && this.trial.hp ? this.trial.hp : 1) * (big && !this.trial ? SD.CH_HP[this.chNum] || 1 : 1) * (SD.CH_EHP[this.chNum] || 1); const poiseMul = big ? 2.2 : 1;
   const e = { id: this.uid++, kind, def: d, name: d.name, x, y: 0, vx: 0, vy: 0, face: side === 'L' ? 1 : -1, hp: Math.round(d.hp * hpMul), maxHp: Math.round(d.hp * hpMul),
     state: 'enter', t: 0, cd: 0.8 + this.rand() * 0.8, atk: null, hitHero: false, flash: 0, invuln: 0, scale: d.scale || 1, w: d.w, h: d.h,
     boss: !!d.boss, elite: !!d.elite, phase: 0, poise: (d.poise || 0) * poiseMul, maxPoise: (d.poise || 0) * poiseMul, lastHitT: 0, pressure: 0, stagger: 0, lastAtk: null, token: false, guard: 0, armorBroken: 0, anim: this.rand() * 10, mounted: !!d.mounted, wpn: d.weapon, heardX: x };
@@ -1772,6 +1854,120 @@ G.stepLevel = function () {
   this.stepFormation();
 };
 
+// ───────── 隐藏试炼·机关 ─────────
+// 每个隐藏试炼先破机关、再见首领（见 TRIALS[].puzzle）。只用移动 / 攻击：
+//   order 五味酒坛（击打）：按石碑口诀的顺序击打酒坛；  step 八卦阵眼（站位）：依石碑所云踏上卦位站定约半秒；
+//   bells 逆练铜钟（记忆+击打）：钟声只响一遍，倒着敲回去。
+// 敲错/踏错 → 本步清零重来，并放几个杂兵作惩罚（场上最多 3 个）；累计错 2 次出提示、4 次直接亮出答案；不会卡死。
+// 解开后：机关消散 → 首领登场（含入场动画）。死在首领战里不需要重解（puzzleSolved 随 Game 保留，重开不清）。
+const PZ_FOODS = [['梅', '酸'], ['蜜', '甜'], ['椒', '辣'], ['盐', '咸']];
+const PZ_TRI = [['乾', '111', '天'], ['坤', '000', '地'], ['震', '001', '雷'], ['巽', '110', '风'], ['坎', '010', '水'], ['离', '101', '火'], ['艮', '100', '山'], ['兑', '011', '泽']]; // [卦名, 三爻（自上而下，1＝阳爻）, 象]
+const PZ_BELLS = ['宫', '商', '角', '徵', '羽'];
+function pzShuffle(rand, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+G.puzzleLayout = function (n) { const a = this.arena; const pad = 70, w = a.r - a.l - pad * 2; return Array.from({ length: n }, (_, i) => Math.round(a.l + pad + w * (n === 1 ? 0.5 : i / (n - 1)))); };
+G.startPuzzle = function (seg) {
+  const T = this.trial, P = seg.puzzle; this.lockArena(seg.at);
+  const rand = this.rand; let pz;
+  if (P.type === 'order') {
+    const flav = ['酸', '甜', '苦', '辣', '咸'], xs = this.puzzleLayout(5), order = pzShuffle(rand, flav);
+    const foods = pzShuffle(rand, PZ_FOODS).slice(0, 4);
+    const nodes = order.map((f, i) => ({ x: xs[i], label: f, kind: 'strike', lit: 0, bad: 0, ok: false }));
+    const seq = foods.map(fd => order.indexOf(fd[1]));
+    pz = { title: '机关 · 五味酒坛', clue: '石碑：“老叫化尝酒有章法——先尝' + foods[0][0] + '，再尝' + foods[1][0] + '，继而' + foods[2][0] + '，终以' + foods[3][0] + '。”',
+      how: '按口诀顺序，击打对应味道的酒坛', nodes, seq, hint1: '梅＝酸　蜜＝甜　椒＝辣　盐＝咸', hint2: '答案：' + foods.map(fd => fd[1]).join(' → ') };
+  } else if (P.type === 'step') {
+    const xs = this.puzzleLayout(8), order = pzShuffle(rand, PZ_TRI);
+    const nodes = order.map((t, i) => ({ x: xs[i], label: t[0], bits: t[1], kind: 'step', lit: 0, bad: 0, ok: false, dwell: 0, armed: true }));
+    const pick = pzShuffle(rand, PZ_TRI).slice(0, 3);
+    const seq = pick.map(t => order.findIndex(o => o[0] === t[0]));
+    pz = { title: '机关 · 八卦阵眼', clue: '石碑：“' + pick[0][2] + '动于先，' + pick[1][2] + '随其后，' + pick[2][2] + '承其终。”',
+      how: '依序踏上对应卦位，站定约半秒', nodes, seq, hint1: '天乾 地坤 雷震 风巽 水坎 火离 山艮 泽兑', hint2: '答案：' + pick.map(t => t[0]).join(' → ') };
+  } else {
+    const xs = this.puzzleLayout(5), nodes = PZ_BELLS.map((b, i) => ({ x: xs[i], label: b, kind: 'strike', lit: 0, bad: 0, ok: false }));
+    const song = pzShuffle(rand, [0, 1, 2, 3, 4]).slice(0, 4), seq = song.slice().reverse();
+    pz = { title: '机关 · 逆练九阴', clue: '石碑：“九阴本是倒着练。钟声只响一遍——倒着敲回去。”',
+      how: '看钟亮起的次序，之后从最后一口敲回第一口', nodes, seq, song, hint1: '最后亮起的钟最先敲，第一口亮的钟最后敲', hint2: '答案：' + seq.map(i => PZ_BELLS[i]).join(' → ') };
+  }
+  Object.assign(pz, { id: T.id, type: P.type, step: 0, fails: 0, t: 0, cd: 0, state: 'play', hintLv: 0, doneT: 0, pen: P.pen || 'jinbing', show: null });
+  if (P.type === 'bells') { pz.state = 'show'; pz.show = { i: -1, t: -1.2 }; }
+  this.puzzle = pz;
+  this.emit({ t: 'puzzle', ev: 'start', title: pz.title, clue: pz.clue, how: pz.how }); this.emit({ t: 'sfx', s: 'shrine' });
+};
+G.puzzleNode = function (i) {
+  const pz = this.puzzle; if (!pz || pz.state !== 'play' || pz.cd > 0) return;
+  const nd = pz.nodes[i]; pz.cd = 0.3;
+  if (i === pz.seq[pz.step]) {
+    nd.ok = true; nd.lit = 1; pz.step++;
+    this.emit({ t: 'puzzle', ev: 'ok', i, x: nd.x, n: pz.step, of: pz.seq.length }); this.emit({ t: 'sfx', s: 'perfect' });
+    if (pz.step >= pz.seq.length) { pz.state = 'solved'; pz.doneT = 0; this.emit({ t: 'puzzle', ev: 'solved', id: pz.id }); this.emit({ t: 'sfx', s: 'gong' }); }
+  } else if (!nd.ok) {
+    pz.fails++; pz.step = 0; pz.nodes.forEach(o => { o.ok = false; o.lit = 0; }); nd.bad = 0.7;
+    const lv = pz.fails >= 4 ? 2 : pz.fails >= 2 ? 1 : 0; const newHint = lv > pz.hintLv; pz.hintLv = lv;
+    this.emit({ t: 'puzzle', ev: 'bad', i, x: nd.x, fails: pz.fails, hint: lv, newHint }); this.emit({ t: 'sfx', s: 'deny' });
+    const alive = this.aliveEnemies().length;
+    for (let k = 0; k < 2 && alive + k < 3; k++) this.spawnEnemy(pz.pen, 'B');
+    if (pz.type === 'bells') { pz.state = 'show'; pz.show = { i: -1, t: -1.6 }; }
+  }
+};
+// 击打判定：同一击若同时碰到几个机关，只算离英雄最近的一个
+G.puzzleStrike = function (box) {
+  const pz = this.puzzle; if (!pz || pz.state !== 'play' || pz.cd > 0) return;
+  const h = this.hero(); let best = -1, bd = 1e9;
+  pz.nodes.forEach((n, i) => { if (n.kind !== 'strike') return; if (overlap(box, { x1: n.x - 24, x2: n.x + 24, y1: 0, y2: 90 })) { const d = Math.abs(n.x - h.x); if (d < bd) { bd = d; best = i; } } });
+  if (best >= 0) this.puzzleNode(best);
+};
+G.stepPuzzle = function () {
+  const pz = this.puzzle; if (!pz) return;
+  pz.t += DT; if (pz.cd > 0) pz.cd -= DT;
+  for (const n of pz.nodes) { if (n.bad > 0) n.bad -= DT; if (n.lit > 0 && n.lit < 50 && !n.ok) n.lit -= DT * 1.4; }
+  if (pz.state === 'show') {
+    const s = pz.show; s.t += DT;
+    if (s.t >= 0.9) { s.i++; s.t = 0; if (s.i >= pz.song.length) { pz.state = 'play'; pz.show = null; pz.cd = 0.1; this.emit({ t: 'puzzle', ev: 'go' }); } else { pz.nodes[pz.song[s.i]].lit = 1; this.emit({ t: 'puzzle', ev: 'note', i: pz.song[s.i], x: pz.nodes[pz.song[s.i]].x }); this.emit({ t: 'sfx', s: 'ui' }); } }
+    return;
+  }
+  const h = this.hero();
+  if (pz.state === 'play') {
+    // 弹指石子也能敲
+    for (const p of this.projs) if (p.team === 'p' && p.owner && !p.hitPz) { const b = this.pBox(p); const before = pz.cd; this.puzzleStrike(b); if (pz.cd > before) { p.hitPz = true; if (!p.pierce && p.kind !== 'dragon') p.t = p.life; } }
+    // 站位机关
+    pz.nodes.forEach((n, i) => {
+      if (n.kind !== 'step') return;
+      const near = h.state !== 'dead' && h.y < 6 && Math.abs(h.x - n.x) < 22;
+      if (!near) { n.dwell = 0; if (Math.abs(h.x - n.x) > 40) n.armed = true; return; }
+      if (!n.armed) return;
+      n.dwell += DT; n.lit = Math.max(n.lit, Math.min(0.6, n.dwell));
+      if (n.dwell >= 0.5) { n.dwell = 0; n.armed = false; this.puzzleNode(i); }
+    });
+  } else if (pz.state === 'solved') {
+    pz.doneT += DT;
+    if (pz.doneT > 1.4) {
+      this.puzzleSolved[pz.id] = true; this.puzzle = null; this.arena = null; this.projs = [];
+      this.enemies.forEach(e => { if (!e.dead && !e.boss && !e.elite) { e.dead = true; e.t = 9; e.hp = 0; } });
+      this.enemies = this.enemies.filter(e => !e.dead);
+      const seg = this.ch.segs[this.segIdx]; this.emit({ t: 'puzzle', ev: 'open' });
+      if (seg) this.triggerSeg(seg);
+    }
+  }
+};
+
+// 选择点：对话最后一问「放过 / 出手」
+G.askChoice = function (seg) {
+  const C = CHOICES[seg.choice]; this.choiceSeg = seg;
+  const lines = C.prompt.concat(seg.choice === 'oyf' && this.hidden && C.promptHidden ? C.promptHidden : []);
+  this.dialog(lines, null, 'choice', { key: seg.choice, costs: C.costs });
+};
+G.choose = function (v) {
+  if (this.mode !== 'dialog' || !this.dlg || !this.dlg.choice || (v !== 'spare' && v !== 'fight')) return false;
+  const key = this.dlg.choice.key, seg = this.choiceSeg, C = CHOICES[key];
+  this.dlg = null; this.mode = 'play'; this.held = {}; this.buf = {}; this.choiceSeg = null;
+  this.choices[key] = v; this.emit({ t: 'choice', key, v });
+  if (v === 'fight') { this.spawnBoss(seg); return true; }
+  this.arena = null; this.boss = null; this.bossSeg = null;
+  const lines = key === 'oyf' && this.hidden ? C.linesHidden : C.lines;
+  if (C.final) this.dialog(lines, function () { this.mode = 'clear'; this.emit({ t: 'clear', ch: this.chNum, unlock: this.ch.unlock, trial: null, spared: key }); }, 'outro');
+  else this.dialog(lines, function () { this.emit({ t: 'go' }); this.emit({ t: 'sfx', s: 'clear' }); }, 'post');
+  return true;
+};
 G.lockArena = function (at, w) { const W = w || this.arenaW; this.arena = { l: at - W / 2, r: at + W / 2, at, narrow: !!w }; this.emit({ t: 'lock', l: this.arena.l, r: this.arena.r, narrow: !!w }); };
 // 可选支线（山洞/茅屋）：走到门口按「交互」（R / 歇）才进去，直接走过就跳过
 G.nearCave = function () {
@@ -1805,6 +2001,7 @@ G.spawnGroup = function (group) { group.forEach(([kind, n, side]) => { for (let 
 
 G.triggerSeg = function (seg) {
   const idx = this.segIdx; this.segIdx++;
+  if (seg.puzzle) { if (!this.puzzleSolved[this.trial && this.trial.id]) this.startPuzzle(seg); return; }
   if (seg.hint) this.emit({ t: 'hint', key: seg.hint });
   if (seg.cp) {
     this.cpIdx = idx;
@@ -1820,7 +2017,7 @@ G.triggerSeg = function (seg) {
   if (seg.wave) { this.lockArena(seg.at); this.wave = { groups: seg.wave, gi: 0, lastSpawn: this.time }; this.spawnGroup(seg.wave[0]); }
   if (seg.boss || seg.elite) {
     this.lockArena(seg.at, seg.narrow); this.bossSeg = seg;
-    const go = function () { this.spawnBoss(seg); };
+    const go = function () { if (seg.choice && !this.trial) this.askChoice(seg); else this.spawnBoss(seg); };
     if (seg.pre) this.dialog(seg.pre, go, seg.boss ? 'boss' : 'elite'); else go.call(this);
   } else if (seg.pre) this.dialog(seg.pre, null, 'story');
 };
@@ -1857,9 +2054,21 @@ G.spawnFoes = function (list, seg) {
   });
   this.boss = main; this.bossDeadT = -1;
   const names = list.map(k => ENEMIES[k].name);
-  this.emit({ t: 'boss', name: list.length > 1 ? names.join(' · ') : main.def.name, title: seg.title || main.def.title, skin: main.def.skin, final: !!seg.boss, kinds: list.slice() });
+  const cineKey = [seg.boss || seg.elite].concat(seg.with || []).find(k => BOSS_INTRO[k]);
+  const info = cineKey && BOSS_INTRO[cineKey];
+  const again = !!(info && this.introSeen[cineKey]);
+  if (info) this.introSeen[cineKey] = true;
+  this.emit({ t: 'boss', name: list.length > 1 ? names.join(' · ') : main.def.name, title: seg.title || main.def.title, skin: main.def.skin, final: !!seg.boss, kinds: list.slice(), cine: !!info, flash: again });
+  if (info) this.startCine(info, main, again);
   this.emit({ t: 'sfx', s: 'gong' });
 };
+// 入场过场：整场战斗暂停（不推进任何逻辑：敌人/主角不动、不受伤，绝招冷却与内力也不变）；再战（死亡重来后再遇）只闪 0.5 秒名字
+G.startCine = function (info, boss, again) {
+  this.cine = { info, boss, t: 0, dur: again ? 0.5 : 2.2, flash: !!again };
+  this.held = {}; this.buf = {}; this.atkPressDir = 0;
+};
+G.skipCine = function () { if (this.cine) this.endCine(); };
+G.endCine = function () { if (!this.cine) return; this.cine = null; this.held = {}; this.buf = {}; this.atkPressDir = 0; this.acc = 0; };
 
 G.bossDone = function () {
   const seg = this.bossSeg; this.boss = null; this.bossSeg = null; this.bossDeadT = -1;

@@ -41,7 +41,8 @@ test('隐藏试炼：解锁条件正确，能开打并在击败后发出 clear(t
   assert.ok(SD.trialUnlocked(Object.assign(SD.defaultSave(), { ng: 1 }), 'oyf_ni'));
   SD.TRIALS.forEach(t => {
     const g = new SD.Game({ chapter: t.ch, diff: 'easy', seed: 9, intro: false, trial: t.id }); g.drain();
-    g.hero().x = 422; for (let i = 0; i < 600 && !g.enemies.some(e => e.boss); i++) { g.step(); if (g.mode === 'dialog') g.resume(); }
+    g.hero().x = 422; g.step(); assert.ok(g.puzzle && !g.boss, t.id + ' 先有机关'); { let k = 0; while (g.puzzle.state === 'show' && k++ < 900) g.step(); g.puzzle.seq.slice().forEach(i => { g.puzzle.cd = 0; g.puzzleNode(i); }); } // 先破机关
+    for (let i = 0; i < 600 && !g.enemies.some(e => e.boss); i++) { g.step(); if (g.mode === 'dialog') g.resume(); }
     const boss = g.boss; assert.ok(boss && boss.def === SD.ENEMIES[t.boss], t.id + ' boss ' + (boss && boss.def.name));
     if (t.duo) assert.ok(g.enemies.some(e => e.def === SD.ENEMIES[t.duo]), 'duo partner');
     g.enemies.filter(e => !e.dead).forEach(e => g.killEnemy(e)); let clr = null;
