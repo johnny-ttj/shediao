@@ -68,5 +68,5 @@ cd site && python3 -m http.server 18755   # 本地预览 http://127.0.0.1:18755/
 - `progress/facing.md`：转向、难度重调、首领入场、机关、多结局的部署记录与设计稿。
 - `progress/anim-rollout.md`、`progress/anim-proto.md`：逐帧动画推进记录。
 - `progress/aiart-rollout.md`：新版水墨画风铺开记录。
-- 存档格式详见 `docs/SAVE_FORMAT.md`。
+- 存档格式：`docs/SAVE_FORMAT.md`；平衡数值：`docs/BALANCE.md`；美术流水线：`docs/ART_PIPELINE.md`；测试：`docs/TESTING.md`；部署历史：`CHANGELOG.md`。
 - 改完功能后，在对应的 progress 文件追加一行（日期、做了什么、部署 id、测试结果）。

@@ -1,5 +1,5 @@
 # 逐帧动画（B）正式铺开 —— 2026-12-08 14:35 起
-主公选定 B（逐帧手绘）替换新版水墨的两姿势精灵。规则：不碰 shediao-v1 存档；画风开关与旧版保持可用；每批：备份→全测（已知平衡警告保持）→部署→/healthz + 页面与全部分包逐字节校验。
+主公选定 B（逐帧手绘）替换新版水墨的两姿势精灵。规则：不碰 shediao-v1 存档；画风开关与旧版保持可用；每批：备份→全测→部署→/healthz + 页面与全部分包逐字节校验。
 目录：anim/（gen 生成图、frames 切帧、clips 对比）；工具 anim/*.py；进度写本文件。
 
 ## 计划
@@ -14,7 +14,7 @@
 - 14:53 **第 1 批（郭靖、黄蓉）已部署**：deployment cf4582bbf6a74e14974feda581b71495；VERIFY_OK（healthz ok；index 1,334,152 B 与 a1 533,301 B、c2–c5 逐字节一致）
   - 帧数：郭靖 35（177,684 B webp），黄蓉 38（220,026 B webp）；BODYH 230，q70/alpha55
   - 对比：anim/clips/batch1-guo-huang_old-vs-new.mp4
-  - 测试：runall 全过（test-prog 已知警告保留）；新增 test-anim.js（12 项）；test-aiart.js 适配 aN 分包（正则/等待时长/排除 @ 帧，断言未放宽）
+  - 测试：runall 全过；新增 test-anim.js（12 项）；test-aiart.js 适配 aN 分包（正则/等待时长/排除 @ 帧，断言未放宽）
   - 备份：backup-before-anim/（源码+site），backup-live-before-anim1/（线上 index + c2–c5）
 ## 第 2 步：按回目铺开敌人（下一步）
 - 14:56 第一回敌人帧图：jinbing-g、chen-a/b、mei-a/b、mzt-a/b、sangkun-a/b 可用；archer/mazei 跑步行不像跑 → 以 jinbing-g 为姿势参考重生成

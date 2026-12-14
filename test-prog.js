@@ -139,8 +139,6 @@ test('自动玩家对比：正常难度不升级打首领明显更难，升级�
   let lo = 0, hi = 0, loHp = 0;
   [3, 4, 5].forEach(ch => { const a = T.boss(ch, 'normal', null, 0.4, seeds); const b = T.boss(ch, 'normal', SD.progOf(T.build(T.LV[ch], ch)), 0.4, seeds); lo += a.wins; hi += b.wins; loHp += a.avgBossHpLeft; });
   console.log('      第3~5回首领（闪避率 0.4，各 6 次）：不升级胜 ' + lo + '/18，升级后胜 ' + hi + '/18；不升级时首领平均剩血 ' + Math.round(loHp / 3) + '%');
-  // ⚠ 已知/预期失败（2026-12-08）：主公选定先上线「攻击中转向」体验手感，难度之后再定，所以不改平衡。
-  // 转身让自动玩家不再背对敌人出招，不升级胜场从 0/18 升到约 6/18，超过原来的阈值 lo <= 5。
-  // 阈值本身没有放宽：这里照原样判定，只是不计入失败数，并打印「已知失败」。难度定下来后删掉这段包装，恢复原断言。
+  // 不升级胜场 lo 须 <= 5、升级后 hi 须 >= 12 且比 lo 多至少 8（2026-12-10 难度重调后恢复原断言，当前 lo 为 0/18）
   assert.ok(lo <= 5, 'lv1 too easy ' + lo); assert.ok(hi >= 12, 'levelled too hard ' + hi); assert.ok(hi >= lo + 8);
 });

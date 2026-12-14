@@ -5,8 +5,7 @@
 - test-facing.js 15 项通过。
 - 问题：自动玩家胜率大幅上升，test-prog「自动玩家对比」失败（不升级 0/18 → 6/18）。未部署。
 - [x] 14:05 主公决定：转身改动原样上线，先体验手感；难度之后再定，不改平衡。
-  - test-prog「自动玩家对比」：阈值 lo<=5 没有放宽；判定照原样执行，不计入失败数，并打印「⚠ 已知失败（待难度决定，阈值未放宽）…见 progress/facing.md」。难度定下来后删掉这段包装，恢复原断言。
-  - 全部 11 组测试 TOTAL_FAIL=0（其中含上述 1 项已知失败）。
+  - 当时 test-prog「自动玩家对比」暂时不计失败数（阈值 lo<=5 未放宽）。2026-12-10 难度重调后已恢复原断言，现在正常通过（见下方 12-10_23:16 记录）。
   - 部署 deployment 05fd64fccb254a51a9a8e19f0f328c99；上线前备份 backup-before-facing-deploy/（与转身前版本一致）；verify-live：healthz ok，index 与 4 个分包逐字节一致。存档 shediao-v1 未动。
 - [12-10_23:16] **难度重调+绝招连放修复已部署** deployment 13d9159b66e145a6bf7ff8d8ad964581(15:16Z=23:16 UTC+8)。绝招:金龙命中不回内力(qi:0)+每人 8 秒冷却(冷却中提示「绝招尚在调息」)。按回目全体敌人倍率 CH_EHP/CH_EDMG=[1,1.24,1,1.12,0.9,0.66]。60 种子×2 组自动玩家整回通关 55-56/30-35/26-31/18-22/7-9 /60。test-prog 原断言恢复,lo 0/18。runall TOTAL_FAIL=0。备份 backup-live-before-hardmode/。
 - [12-10_23:28] **首领入场动画已部署** deployment b169b80350734773b0cfde22250d913e(15:28Z=23:28 UTC+8)。17 个首领/重要精英;首次约 2.2s 过场(暂停战斗、镜头推向首领、上下黑边、称号+名字+小字),死亡重来后再遇 0.5s 名字闪现;任意键/点击跳过并清输入。runall TOTAL_FAIL=0(新增 test-bossintro 4 项)。截图 shots/bossintro/。备份 backup-live-before-bossintro/。
