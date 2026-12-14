@@ -6,18 +6,34 @@
 - `engine.js`   纯逻辑引擎（Node/浏览器通用，全局 `SD`）：英雄/招式/敌人/BOSS/章节数据、战斗、存档（localStorage `shediao-v1`）
 - `template.html` 画面（Canvas 水墨骨骼人物、背景、HUD、WebAudio 音效与配乐、键盘/触屏输入、菜单）
 - `build.py`    内联 engine 进 template → `site/index.html`、`site/worker.js`、`deploy-code.txt`
-- `bot.js`      自动玩家；`test-core.js` 单元测试；`test-sim.js` 全章节通关模拟；`test.js` 运行全部
+- `bot.js`      自动玩家；`test-core.js` 单元测试；`test-sim.js` 全章节通关模拟；`test.js` 跑其中 6 个套件（全量见 `tools/runall.sh`）
 - `tools/`      puppeteer 截图脚本（shots.js / interact.js / gallery.js / live.js）；截图在 `shots/`
 
 ## 常用
-    node test.js            # 24 项测试
+    cd tools && npm install && cd ..   # 装 puppeteer-core（截图类测试需要）
+    bash tools/runall.sh    # 全部 15 个测试套件，要求 TOTAL_FAIL=0（node test.js 只跑其中 6 个）
     python3 build.py        # 生成 site/ 与 deploy-code.txt
     cd site && python3 -m http.server 18791   # 本地预览（勿用 18743/18745/18761）
     # 调试：?touch=1 强制触屏布局，?auto=1 + window.SDX.stage('boss',3) / SDX.auto()
 
 ## 部署
-用 Cloudflare MCP execute 执行 `deploy-code.txt`（account 1b0837cf0e54d068ef7bb64b13483c97），
-它会 PUT worker `shediao-play` 并开启 workers.dev，然后 curl 验证。
+1. 先备份线上：`bash tools/backup-live.sh backup-live-before-<名字>`
+2. `python3 build.py`
+3. 用能调用 Cloudflare API 的工具执行 `deploy-code.txt`，它会更新 Worker `shediao-play`。
+4. 美术分包（`site/fig/*.json`，放在 Workers KV `shediao-fig`）只有内容变了才需要上传对应的 `deploy-kv/<分包>.txt`。
+5. 部署后校验：`bash tools/verify-live.sh`（要求 `VERIFY_OK`，线上与本地逐字节一致）。
+
+开发约定、架构和硬性规则见 [AGENTS.md](AGENTS.md)；存档格式见 [docs/SAVE_FORMAT.md](docs/SAVE_FORMAT.md)。
+
+## 近期新增（2026-12）
+- **人物画风**：新版水墨（AI 精灵 + 逐帧动画）与旧版代码绘制可在标题页/暂停菜单切换，选择存在 `shediao-art`。
+- **攻击中转向**：出招时可按方向转身。
+- **绝招冷却与难度重调**：绝招 8 秒冷却、金龙命中不回内力；按回目调整敌人强度。
+- **首领入场动画**：重要首领首次登场有约 2 秒过场，可跳过。
+- **隐藏试炼 · 机关**：三个试炼先破机关（五味酒坛 / 八卦阵眼 / 逆练铜钟），再见首领。
+- **多结局**：四个「放过 / 出手」选择点累计侠义值，通关后分好「侠之大者」、坏「风雪孤行」、普通「全书终」；三个隐藏试炼全胜且放过欧阳锋得隐藏「九阴归一」；标题页有「结局图鉴」。
+
+以下是各版本的历史记录，其中的命令和数字以当时为准。
 
 ## 人物美术（2026-12-06 升级）
 - 改版前的完整备份：`backup-before-art/`
@@ -39,7 +55,7 @@
 - **旧存档迁移（shediao-v1 不换键）**：按已通关章节数给境界 [1,4,7,10,13,15]（低于实际无死亡通关所得），修为 0、天赋全空；只补已通关章节原有首领的心法；旧「简单」转为「正常」可在标题页改回。
 - **重新开始**：标题页、暂停菜单都有，二次确认后只删除 localStorage 的 `shediao-v1`。暂停菜单还有「重打本章」「章节选择 / 隐藏试炼」。
 - **二周目**：看完结局后可开，保留境界/修为/天赋/心法，敌人血量 ×(1+0.6×周目)、伤害 ×(1+0.35×周目)、修为 ×(1+0.5×周目)。
-- **新首领**：侯通海（第一回精英）、彭连虎（第二回精英）、隐藏试炼：黑风双煞联手（通第一回）、周伯通（通第三回）、丘处机·天罡北斗阵（通第四回）、洪七公（看完结局/二周目）、逆练欧阳锋（胜洪七公/二周目）。
+- **新首领**：侯通海（第一回精英）、彭连虎（第二回精英）、隐藏试炼：周伯通（通第三回）、丘处机·天罡北斗阵（通第四回）、洪七公（看完结局/二周目）、逆练欧阳锋（胜洪七公/二周目）。
 - **扩展**：首领数据都在 engine.js 的 ENEMIES（招式表 A()）、MANUAL_OF（掉落）、TRIALS（试炼/联手 duo），章节在 CHAPTERS.segs；外观在 template.html STYLES + art/web/<skin>.webp。
 - 测试：`node test.js`（test-prog.js 成长/难度/自动玩家对比，test-more.js 重开/二周目/试炼/新首领）。截图：`node tools/progshots.js`（需 site/ 在 18791 端口）。
 
